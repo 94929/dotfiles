@@ -104,10 +104,17 @@ source ~/.exports
 # load pure-prompt
 autoload -U promptinit; promptinit; prompt pure
 
-# set autojump
-[ -f /usr/local/etc/profile.d/autojump.sh ] && . /usr/local/etc/profile.d/autojump.sh
-
 # setup nvm
 source $(brew --prefix nvm)/nvm.sh
 
+# pyenv
+export PYENV_ROOT="$HOME/.pyenv"
+command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+
+# flutter
+export PATH="$PATH:$HOME/flutter/bin"
+export PATH="$PATH":"$HOME/.pub-cache/bin"
+
+# gpg
 export GPG_TTY=$(tty)
