@@ -21,7 +21,7 @@ ps = push
 pl = pull
 pso = push origin
 plo = pull origin
-psso = push --set-upstream origin
+psuo = push --set-upstream origin
 
 r = remote
 rb = rebase
@@ -33,4 +33,4 @@ sw = switch
 ui = true
 
 [init]
-defaultBranch = main
+defaultBranch = master
