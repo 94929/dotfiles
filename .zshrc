@@ -81,3 +81,7 @@ export PATH="$PATH":"$HOME/.pub-cache/bin"
 
 # gpg
 export GPG_TTY=$(tty)
+
+# alt + arrow in terminal
+bindkey "^[^[[D" backward-word
+bindkey "^[^[[C" forward-word
