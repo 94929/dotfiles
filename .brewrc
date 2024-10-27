@@ -26,6 +26,7 @@ brew "yt-dlp"
 brew "gpg"
 brew "redis-cli"
 brew "jq"
+brew "1password-cli"
 brew "ollama"
 brew "derailed/k9s/k9s"
 
