@@ -29,8 +29,11 @@ brew "jq"
 brew "1password-cli"
 brew "ollama"
 brew "derailed/k9s/k9s"
+brew "lima"
+brew "minikube"
 
 # Cask Applications
+cask "virtualbox"
 cask "alfred"
 cask "dropbox"
 cask "appcleaner"
