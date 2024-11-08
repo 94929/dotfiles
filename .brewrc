@@ -1,4 +1,4 @@
-# Taps
+`# Taps
 tap "homebrew/bundle"
 tap "homebrew/cask"
 tap "homebrew/core"
@@ -24,14 +24,15 @@ brew "awscli"
 brew "pyenv"
 brew "yt-dlp"
 brew "gpg"
-brew "redis-cli"
 brew "jq"
+brew "redis-cli"
 brew "1password-cli"
 brew "ollama"
 brew "derailed/k9s/k9s"
+brew "minikube"
 brew "colima"
 brew "docker"
-brew "minikube"
+brew "docker-compose"
 brew "astro"
 
 # Cask Applications
