@@ -32,6 +32,7 @@ brew "derailed/k9s/k9s"
 brew "colima"
 brew "docker"
 brew "minikube"
+brew "astro"
 
 # Cask Applications
 cask "virtualbox"
