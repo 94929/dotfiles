@@ -2,6 +2,7 @@
 tap "homebrew/bundle"
 tap "homebrew/cask"
 tap "homebrew/core"
+tap "zackelia/formulae"
 
 # Binaries/Libraries
 brew "zsh"
@@ -29,6 +30,7 @@ brew "colima"
 brew "docker"
 brew "docker-compose"
 brew "astro"
+brew "bclm"
 
 # Cask Applications
 cask "virtualbox"
