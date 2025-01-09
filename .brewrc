@@ -31,6 +31,7 @@ brew "docker"
 brew "docker-compose"
 brew "astro"
 brew "bclm"
+brew "jordanbaird-ice"
 
 # Cask Applications
 cask "virtualbox"
@@ -73,7 +74,6 @@ mas "MindNode", id: 1289197285
 mas "Notability", id: 736189492
 mas "PDF Expert", id: 1055273043
 mas "Reeder", id: 1529448980
-mas "Hidden Bar", id: 1452453066
 mas "Magnet", id: 441258766
 mas "Fantastical", id: 975937182
 mas "RocketFuel", id: 1114196460
