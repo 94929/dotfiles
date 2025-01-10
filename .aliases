@@ -6,22 +6,30 @@ alias v="vim"
 alias p="python3"
 alias n="node"
 alias t="tmux"
+alias hs="history"
 alias dk="docker"
 alias dc="docker-compose"
 alias mk="minikube"
 alias pi="python3 -m pip install"
 alias rm="trash"
+alias ld="lazydocker"
 alias tf="terraform"
+alias rc="redis-cli"
 
 alias ll="ls -llH"
 alias la="ls -laH"
 
+alias lc="limactl"
+alias cl="colima"
+
 alias k="kubectl"
+alias kar="kubectl-argo-rollouts"
 
 alias kaf="kubectl apply -f"
 alias kdf="kubectl delete -f"
 
 alias kg="kubectl get"
 alias kd="kubectl describe"
-alias kc="kubectl cp"
 alias ke="kubectl exec -i -t"
+
+alias kgp="kubectl get pod"
