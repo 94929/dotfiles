@@ -1,4 +1,4 @@
-`# Taps
+# Taps
 tap "homebrew/bundle"
 tap "homebrew/cask"
 tap "homebrew/core"
@@ -59,14 +59,13 @@ cask "iterm2"
 mas "1Password 7", id: 1333542190
 mas "Allkdic", id: 1033453958
 mas "Bandizip", id: 1265704574
-mas "Bear", id: 1091189122
 mas "Ethernet Status", id: 1186187538
 mas "Movist", id: 461788075
 mas "Spark", id: 1176895641
 mas "KakaoTalk", id: 869223134
 mas "PDF Expert", id: 1055273043
 mas "Reeder", id: 1529448980
-mas "Magnet", id: 441258766
+mas "Hand Mirror", id: 1502839586
 mas "RedisInsight", id: 6446987963
 mas "Microsoft PowerPoint", id: 462062816
 mas "Microsoft Excel", id: 462058435
