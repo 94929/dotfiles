@@ -55,6 +55,7 @@ cask "transmit"
 cask "latest"
 cask "iterm2"
 cask "obsidian"
+cask "rize"
 
 # Appstore Applications
 mas "1Password 7", id: 1333542190
