@@ -32,5 +32,35 @@ sw = switch
 [color]
 ui = true
 
-[init]
-defaultBranch = master
+[merge]
+conflictstyle = zdiff3
+
+[rebase]
+autosquash = true
+autostash = true
+
+[commit]
+verbose = true
+
+[diff]
+colorMoved = true
+algorithm = histogram
+
+[grep]
+patternType = perl
+
+[feature]
+experimental = true
+
+[branch]
+sort = committerdate
+
+[push]
+default = simple
+
+[fetch]
+pruneTags = true
+all = true
+
+[help]
+autocorrect = prompt
