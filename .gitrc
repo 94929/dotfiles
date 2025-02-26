@@ -1,4 +1,5 @@
 # https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration
+# https://news.hada.io/topic?id=19441&utm_source=slack&utm_medium=bot&utm_campaign=T04K7QY5M
 
 [user]
 name = Jinsung Ha
@@ -29,22 +30,38 @@ f = fetch
 co = checkout
 sw = switch
 
+[init]
+defaultBranch = main
+
+[tag]
+sort = version:refname
+
 [color]
 ui = true
+
+[column]
+ui = auto
 
 [merge]
 conflictstyle = zdiff3
 
 [rebase]
-autosquash = true
-autostash = true
+autoSquash = true
+autoStash = true
+updateRefs = true
 
 [commit]
 verbose = true
 
 [diff]
-colorMoved = true
 algorithm = histogram
+colorMoved = plain
+mnemonicPrefix = true
+renames = true
+
+[rerere]
+enabled = true
+autoupdate = true
 
 [grep]
 patternType = perl
@@ -57,8 +74,11 @@ sort = committerdate
 
 [push]
 default = simple
+autoSetupRemote = true
+followTags = true
 
 [fetch]
+prune = true
 pruneTags = true
 all = true
 
