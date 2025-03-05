@@ -50,12 +50,13 @@ cask "ngrok"
 cask "tableplus"
 cask "figma"
 cask "lunar"
+cask "rize"
 cask "cleanshot"
 cask "transmit"
 cask "latest"
 cask "iterm2"
 cask "obsidian"
-cask "rize"
+cask "lookaway"
 
 # Appstore Applications
 mas "1Password 7", id: 1333542190
