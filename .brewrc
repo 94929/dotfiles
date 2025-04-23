@@ -59,7 +59,7 @@ cask "cleanshot"
 cask "transmit"
 cask "latest"
 cask "iterm2"
-cask "lookaway"
+cask "superwhisper"
 
 # Appstore Applications
 mas "1Password 7", id: 1333542190
