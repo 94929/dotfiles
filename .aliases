@@ -30,7 +30,7 @@ alias la="eza -lah --group-directories-first --icons"
 alias lt="eza --tree --level=2"
 
 #
-# docker (comlima)
+# docker (colima)
 #
 alias lc="limactl"
 alias cl="colima"
