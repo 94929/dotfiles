@@ -40,7 +40,8 @@ brew "astro"
 brew "bclm"
 brew "starship"
 brew "eza"
-brew "jordanbaird-ice"
+brew "uv"
+brew "gh"
 
 # Cask Applications
 cask "virtualbox"
@@ -65,7 +66,11 @@ cask "cleanshot"
 cask "transmit"
 cask "latest"
 cask "iterm2"
-cask "superwhisper"
+cask "pycharm"
+cask "webstorm"
+cask "claude-code"
+cask "font-hack-nerd-font"
+cask "jordanbaird-ice"
 
 # Appstore Applications
 mas "1Password 7", id: 1333542190
@@ -78,7 +83,6 @@ mas "KakaoTalk", id: 869223134
 mas "PDF Expert", id: 1055273043
 mas "Reeder", id: 1529448980
 mas "Hand Mirror", id: 1502839586
-mas "RedisInsight", id: 6446987963
 mas "Microsoft PowerPoint", id: 462062816
 mas "Microsoft Excel", id: 462058435
 mas "Microsoft Word", id: 462054704
