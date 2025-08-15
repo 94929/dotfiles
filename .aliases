@@ -2,7 +2,7 @@
 
 alias c="clear"
 alias e="exit"
-alias v="vim"
+alias v="vi"
 alias p="python3"
 alias n="node"
 alias t="tmux"
@@ -10,20 +10,35 @@ alias hs="history"
 alias dk="docker"
 alias dc="docker-compose"
 alias mk="minikube"
-alias pi="python3 -m pip install"
+alias pi="uv pip install"
 alias rm="trash"
-alias ld="lazydocker"
 alias tf="terraform"
 alias rc="redis-cli"
 
-alias ll="ls -llH"
-alias la="ls -laH"
+#
+# code
+#
+alias cc="claude"
+alias gg="gemini"
 
+#
+# ls
+#
+alias ls="eza --icons"
+alias ll="eza -lh --group-directories-first --icons"
+alias la="eza -lah --group-directories-first --icons"
+alias lt="eza --tree --level=2"
+
+#
+# docker (comlima)
+#
 alias lc="limactl"
 alias cl="colima"
 
+#
+# k8s
+#
 alias k="kubectl"
-alias kar="kubectl-argo-rollouts"
 
 alias kaf="kubectl apply -f"
 alias kdf="kubectl delete -f"
