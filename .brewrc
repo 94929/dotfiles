@@ -42,6 +42,7 @@ brew "starship"
 brew "eza"
 brew "uv"
 brew "gh"
+brew "apache-flink"
 
 # Cask Applications
 cask "virtualbox"
