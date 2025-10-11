@@ -43,6 +43,8 @@ brew "eza"
 brew "uv"
 brew "gh"
 brew "apache-flink"
+brew "tesseract"
+brew "ocrmypdf"
 
 # Cask Applications
 cask "virtualbox"
