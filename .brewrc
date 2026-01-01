@@ -28,8 +28,6 @@ brew "jq"            # JSON processor
 brew "ripgrep"       # Fast alternative to 'grep'
 brew "1password-cli" # 1Password CLI
 brew "ollama"        # Run LLMs locally
-brew "docker"        # Container engine
-brew "docker-compose" # Multi-container orchestration
 brew "astro"         # Astro CLI (Web Framework or Airflow)
 brew "starship"      # Customizable shell prompt
 brew "eza"           # Modern replacement for 'ls'
@@ -52,7 +50,6 @@ cask "cursor"
 cask "raycast"
 cask "adguard"
 cask "slack"
-cask "postman"
 cask "ngrok"
 cask "tableplus"
 cask "figma"
@@ -63,14 +60,14 @@ cask "transmit"
 cask "latest"
 cask "iterm2"
 cask "claude-code"
-cask "font-hack-nerd-font"
+cask "font-jetbrains-mono-nerd-font"
 cask "jordanbaird-ice"
+cask "1password"
+cask "keka"
+cask "stats"
 
 # Appstore Applications
-mas "1Password 7", id: 1333542190
 mas "Allkdic", id: 1033453958
-mas "Bandizip", id: 1265704574
-mas "Ethernet Status", id: 1186187538
 mas "Movist", id: 461788075
 mas "Spark", id: 1176895641
 mas "KakaoTalk", id: 869223134
