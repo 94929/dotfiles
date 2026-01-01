@@ -2,59 +2,52 @@
 tap "homebrew/bundle"
 tap "homebrew/cask"
 tap "homebrew/core"
-tap "zackelia/formulae"
 
 # Binaries/Libraries
-brew "zsh"
-brew "vim"
-brew "git"
-brew "git-lfs"
-brew "mas"
-brew "tmux"
-brew "tree"
-brew "htop"
-brew "wget"
-brew "curl"
-brew "mackup"
-brew "kubectl"
-brew "helm"
-brew "awscli"
-brew "thefuck"
-brew "gpg"
-brew "bat"
-brew "dust"
-brew "bandwhich"
-brew "fd"
-brew "fzf"
-brew "tldr"
-brew "jq"
-brew "ripgrep"
-brew "redis-cli"
-brew "1password-cli"
-brew "ollama"
-brew "minikube"
-brew "colima"
-brew "docker"
-brew "docker-compose"
-brew "astro"
-brew "bclm"
-brew "starship"
-brew "eza"
-brew "uv"
-brew "gh"
-brew "apache-flink"
-brew "tesseract"
-brew "ocrmypdf"
+brew "zsh"           # Default shell environment
+brew "vim"           # Text editor
+brew "git"           # Version control system
+brew "git-lfs"       # Git extension for large files
+brew "mas"           # Mac App Store CLI
+brew "tmux"          # Terminal multiplexer
+brew "tree"          # Display directory tree
+brew "htop"          # Interactive process viewer
+brew "wget"          # Network file downloader
+brew "curl"          # Data transfer tool
+brew "mackup"        # Sync app settings to cloud
+brew "kubectl"       # Kubernetes command-line tool
+brew "helm"          # Kubernetes package manager
+brew "awscli"        # AWS command-line interface
+brew "gpg"           # GPG encryption tool
+brew "bat"           # Cat clone with syntax highlighting
+brew "dust"          # Disk usage analyzer (du alternative)
+brew "fd"            # Fast alternative to 'find'
+brew "fzf"           # Command-line fuzzy finder
+brew "tldr"          # Simplified man pages
+brew "jq"            # JSON processor
+brew "ripgrep"       # Fast alternative to 'grep'
+brew "1password-cli" # 1Password CLI
+brew "ollama"        # Run LLMs locally
+brew "docker"        # Container engine
+brew "docker-compose" # Multi-container orchestration
+brew "astro"         # Astro CLI (Web Framework or Airflow)
+brew "starship"      # Customizable shell prompt
+brew "eza"           # Modern replacement for 'ls'
+brew "uv"            # Fast Python package manager
+brew "gh"            # GitHub CLI
+brew "k9s"           # K8s TUI Dashboard
+brew "stern"         # Multi-pod log tailing
+brew "kubectx"       # Context/Namespace switcher
+brew "yq"            # Command-line YAML processor
+brew "direnv"        # Load env vars per directory
+brew "duckdb"        # Fast SQL on Parquet/CSV files
+brew "git-delta"     # Better git diff viewer
 
 # Cask Applications
-cask "virtualbox"
-cask "alfred"
-cask "dropbox"
+cask "orbstack"
 cask "appcleaner"
 cask "notion"
 cask "arc"
-cask "anki"
-cask "akiflow"
 cask "cursor"
 cask "raycast"
 cask "adguard"
@@ -69,15 +62,12 @@ cask "cleanshot"
 cask "transmit"
 cask "latest"
 cask "iterm2"
-cask "pycharm"
-cask "webstorm"
 cask "claude-code"
 cask "font-hack-nerd-font"
 cask "jordanbaird-ice"
 
 # Appstore Applications
 mas "1Password 7", id: 1333542190
-mas "Perplexity", id: 6714467650
 mas "Allkdic", id: 1033453958
 mas "Bandizip", id: 1265704574
 mas "Ethernet Status", id: 1186187538
