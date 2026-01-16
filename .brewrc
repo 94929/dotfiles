@@ -64,7 +64,7 @@ cask "font-jetbrains-mono-nerd-font"
 cask "jordanbaird-ice"
 cask "1password"
 cask "keka"
-cask "stats"
+cask "logi-options+"
 
 # Appstore Applications
 mas "Allkdic", id: 1033453958
