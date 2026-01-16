@@ -63,6 +63,7 @@ cask "font-jetbrains-mono-nerd-font"
 cask "jordanbaird-ice"
 cask "1password"
 cask "keka"
+cask "voiceink"
 cask "logi-options+"
 
 # Appstore Applications
