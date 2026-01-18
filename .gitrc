@@ -9,6 +9,8 @@ username = 94929
 [core]
 editor = vi
 autocrlf = input
+fsmonitor = true
+ignorecase = false
 
 [alias]
 a = add
@@ -30,6 +32,8 @@ f = fetch
 co = checkout
 sw = switch
 
+lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all
+
 [init]
 defaultBranch = main
 
@@ -46,6 +50,10 @@ ui = auto
 autoSquash = true
 autoStash = true
 updateRefs = true
+rebase = true
+
+[merge]
+conflictstyle = zdiff3
 
 [commit]
 verbose = true
@@ -55,6 +63,7 @@ algorithm = histogram
 colorMoved = plain
 mnemonicPrefix = true
 renames = true
+wordDiff = plain
 
 [rerere]
 enabled = true
