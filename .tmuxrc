@@ -1,44 +1,84 @@
-# set default terminal
-set -g default-terminal "xterm"
+#
+# 기본 설정
+#
+set -g default-terminal "screen-256color"        # 터미널 색상 최적화
+set -ga terminal-overrides ",xterm-256color:Tc"  # True Color 지원
+set -g default-command /bin/zsh                  # 기본 쉘 명령어
+set -g default-shell /bin/zsh                    # 기본 쉘
+set -sg escape-time 0                            # ESC 입력 지연 제거
+set -g focus-events on                           # 포커스 이벤트 활성화
 
-# set zsh as default shell
-set -g default-command /bin/zsh
-set -g default-shell /bin/zsh
+#
+# 단축키 설정
+#
+set-option -g prefix C-a                         # 프리픽스 Ctrl+a 변경
+bind C-a send-prefix                             # 프리픽스 신호 보내기
+bind v split-window -h -c "#{pane_current_path}" # 가로 분할
+bind h split-window -v -c "#{pane_current_path}" # 세로 분할
+bind c new-window -c "#{pane_current_path}"      # 새 창 생성
+bind r source-file ~/.tmux.conf \; display "Configuration Reloaded!" # 설정 리로드
 
-# helps in faster key repetition
-set -sg escape-time 0
+#
+# 인터페이스 및 편의성
+#
+set-option -g mouse on                    # 마우스 활성화
+set-option -g history-limit 10000         # 히스토리 제한
+set -g base-index 1                       # 창 인덱스 1부터 시작
+set -g pane-base-index 1                  # 패널 인덱스 1부터 시작
+set -g renumber-windows on                # 창 번호 자동 정렬
+set-option -g visual-activity off         # 시각적 알림 비활성화
+set-option -g visual-bell off             # 벨 알림 비활성화
+set-option -g visual-silence off          # 무음 알림 비활성화
+set-option -g bell-action none            # 벨 액션 비활성화
 
-# use prefix ctrl+a
-set-option -g prefix C-a
+#
+# 상태 바 및 디자인
+#
+set-option -g status "on"                # 상태바 활성화
+set -g status-position top               # 상태바 상단 배치
+set -g status-interval 1                 # 1초마다 갱신
 
-# dont mess up with other ctrl-a options by pressing ctrl-a twice
-bind C-a send-prefix
+#
+# TPM & Plugins
+#
+set -g @plugin 'tmux-plugins/tpm'                # Plugin Manager
+set -g @plugin 'tmux-plugins/tmux-sensible'      # Sensible defaults
+set -g @plugin 'omerxx/tmux-floax'               # Floating terminal
+set -g @plugin 'tmux-plugins/tmux-cpu'           # CPU/RAM Metrics
+set -g @plugin 'tmux-plugins/tmux-battery'       # Battery Status
+set -g @plugin 'tmux-plugins/tmux-online-status' # Online Status
 
-# enable mouse interaction
-set-option -g mouse on
+#
+# 플러그인 세부 설정
+#
+set -g @floax-bind 'g'
+set -g @floax-width '90%'
+set -g @floax-height '90%'
 
-# set history limitation
-set-option -g history-limit 10000
+# Online Status 설정
+set -g @online_icon "🌎"
+set -g @offline_icon "❌"
 
-# set split keys
-bind v split-window -h
-bind h split-window -v
+#
+# 상태 바 정보 설정
+#
 
-# Start window and pane indices at 1
-set -g base-index 1
-set -g pane-base-index 1
+set -g status-left-length 20
+set -g status-left "#[fg=black,bold] #S #[fg=black,nobold] "
 
-# length of tmux status line
-set -g status-left-length 30
-set -g status-right-length 150
+# 오른쪽: | 경로 / Git 정보 | 그 외 성능 지표들
+set -g status-right-length 200
+set -g status-right "#[fg=black,nobold]| #[fg=black]#{pane_current_path} #[fg=black,bold]#(cd #{pane_current_path}; git rev-parse --abbrev-ref HEAD 2>/dev/null | sed 's/^/ /') #[fg=black,nobold]| CPU:#{cpu_percentage} | RAM:#{ram_percentage} | #{battery_icon} #{battery_percentage} | #{online_status} | %Y-%m-%d %H:%M:%S "
 
-set-option -g status "on"
+#
+# TPM 초기화
+#
+run '~/.tmux/plugins/tpm/tpm'
 
-## loud or quiet?
-set-option -g visual-activity off
-set-option -g visual-bell off
-set-option -g visual-silence off
-set-option -g bell-action none
-
-# source .tmux.conf file
-bind r source-file ~/.tmux.conf \; display "Configuration Reloaded!"
+#
+# pman (Project Manager)
+#
+bind s display-popup -E -w 80% -h 80% "pman session-picker"
+bind p display-popup -E -w 80% -h 80% "pman worktrees"
+bind w display-popup -E -w 80% -h 80% "pman command-palette"
+bind d display-popup -E -w 90% -h 90% "pman git-diff"
