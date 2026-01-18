@@ -16,27 +16,28 @@ bind C-a send-prefix                             # 프리픽스 신호 보내기
 bind v split-window -h -c "#{pane_current_path}" # 가로 분할
 bind h split-window -v -c "#{pane_current_path}" # 세로 분할
 bind c new-window -c "#{pane_current_path}"      # 새 창 생성
-bind r source-file ~/.tmux.conf \; display "Configuration Reloaded!" # 설정 리로드
+bind r source-file ~/.tmux.conf \; display "Configuration Reloaded!"
 
 #
 # 인터페이스 및 편의성
 #
-set-option -g mouse on                    # 마우스 활성화
-set-option -g history-limit 10000         # 히스토리 제한
-set -g base-index 1                       # 창 인덱스 1부터 시작
-set -g pane-base-index 1                  # 패널 인덱스 1부터 시작
-set -g renumber-windows on                # 창 번호 자동 정렬
-set-option -g visual-activity off         # 시각적 알림 비활성화
-set-option -g visual-bell off             # 벨 알림 비활성화
-set-option -g visual-silence off          # 무음 알림 비활성화
-set-option -g bell-action none            # 벨 액션 비활성화
+set-option -g mouse on                            # 마우스 활성화
+set-window-option -g mode-keys vi                 # 복사 모드에서 VI 키바인딩 사용
+set-option -g history-limit 10000                 # 히스토리 제한
+set -g base-index 1                               # 창 인덱스 1부터 시작
+set -g pane-base-index 1                          # 패널 인덱스 1부터 시작
+set -g renumber-windows on                        # 창 번호 자동 정렬
+set-option -g visual-activity off                 # 시각적 알림 비활성화
+set-option -g visual-bell off                     # 벨 알림 비활성화
+set-option -g visual-silence off                  # 무음 알림 비활성화
+set-option -g bell-action none                    # 벨 액션 비활성화
 
 #
 # 상태 바 및 디자인
 #
-set-option -g status "on"                # 상태바 활성화
-set -g status-position top               # 상태바 상단 배치
-set -g status-interval 1                 # 1초마다 갱신
+set-option -g status "on"                        # 상태바 활성화
+set -g status-position top                       # 상태바 상단 배치
+set -g status-interval 1                         # 1초마다 갱신
 
 #
 # TPM & Plugins
@@ -47,11 +48,12 @@ set -g @plugin 'omerxx/tmux-floax'               # Floating terminal
 set -g @plugin 'tmux-plugins/tmux-cpu'           # CPU/RAM Metrics
 set -g @plugin 'tmux-plugins/tmux-battery'       # Battery Status
 set -g @plugin 'tmux-plugins/tmux-online-status' # Online Status
+set -g @plugin 'tmux-plugins/tmux-yank'          # 시스템 클립보드 복사 연동
 
 #
 # 플러그인 세부 설정
 #
-set -g @floax-bind 'g'
+set -g @floax-bind 'F'
 set -g @floax-width '90%'
 set -g @floax-height '90%'
 
@@ -62,11 +64,9 @@ set -g @offline_icon "❌"
 #
 # 상태 바 정보 설정
 #
-
 set -g status-left-length 20
 set -g status-left "#[fg=black,bold] #S #[fg=black,nobold] "
 
-# 오른쪽: | 경로 / Git 정보 | 그 외 성능 지표들
 set -g status-right-length 200
 set -g status-right "#[fg=black,nobold]| #[fg=black]#{pane_current_path} #[fg=black,bold]#(cd #{pane_current_path}; git rev-parse --abbrev-ref HEAD 2>/dev/null | sed 's/^/ /') #[fg=black,nobold]| CPU:#{cpu_percentage} | RAM:#{ram_percentage} | #{battery_icon} #{battery_percentage} | #{online_status} | %Y-%m-%d %H:%M:%S "
 
@@ -76,9 +76,11 @@ set -g status-right "#[fg=black,nobold]| #[fg=black]#{pane_current_path} #[fg=bl
 run '~/.tmux/plugins/tpm/tpm'
 
 #
-# pman (Project Manager)
+# Popup Tools
 #
-bind s display-popup -E -w 80% -h 80% "pman session-picker"
-bind p display-popup -E -w 80% -h 80% "pman worktrees"
-bind w display-popup -E -w 80% -h 80% "pman command-palette"
+bind s display-popup -E -w 90% -h 90% "pman session-picker"
+bind p display-popup -E -w 90% -h 90% "pman worktrees"
+bind w display-popup -E -w 90% -h 90% "pman command-palette"
 bind d display-popup -E -w 90% -h 90% "pman git-diff"
+bind G display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "lazygit" # Prefix + Shift + G
+bind H display-popup -E -w 90% -h 90% "htop"                              # Prefix + Shift + H
