@@ -37,6 +37,7 @@ brew "direnv"        # Load env vars per directory
 brew "duckdb"        # Fast SQL on Parquet/CSV files
 brew "git-delta"     # Better git diff viewer
 brew "zoxide"        # A smarter cd command for your terminal
+brew "neovim"        #
 
 # Cask Applications
 cask "orbstack"
