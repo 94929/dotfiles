@@ -27,19 +27,16 @@ brew "tldr"          # Simplified man pages
 brew "jq"            # JSON processor
 brew "ripgrep"       # Fast alternative to 'grep'
 brew "1password-cli" # 1Password CLI
-brew "ollama"        # Run LLMs locally
 brew "astro"         # Astro CLI (Web Framework or Airflow)
 brew "starship"      # Customizable shell prompt
 brew "eza"           # Modern replacement for 'ls'
 brew "uv"            # Fast Python package manager
 brew "gh"            # GitHub CLI
-brew "k9s"           # K8s TUI Dashboard
-brew "stern"         # Multi-pod log tailing
-brew "kubectx"       # Context/Namespace switcher
 brew "yq"            # Command-line YAML processor
 brew "direnv"        # Load env vars per directory
 brew "duckdb"        # Fast SQL on Parquet/CSV files
 brew "git-delta"     # Better git diff viewer
+brew "zoxide"        # A smarter cd command for your terminal
 
 # Cask Applications
 cask "orbstack"
