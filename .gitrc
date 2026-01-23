@@ -1,16 +1,23 @@
-# https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration
-# https://news.hada.io/topic?id=19441&utm_source=slack&utm_medium=bot&utm_campaign=T04K7QY5M
-
 [user]
 name = Jinsung Ha
 email = jsung5381@naver.com
 username = 94929
+# signingkey = (1Password 사용 시 추가)
 
 [core]
-editor = vi
+editor = nvim
 autocrlf = input
 fsmonitor = true
 ignorecase = false
+pager = delta
+
+[interactive]
+diffFilter = delta --color-only
+
+[delta]
+navigate = true
+line-numbers = true
+syntax-theme = Monokai Extended
 
 [alias]
 a = add
@@ -19,19 +26,18 @@ c = commit
 d = diff
 s = status
 m = merge
-
 ps = push
 pl = pull
 pso = push origin
 plo = pull origin
 psuo = push --set-upstream origin
-
 r = remote
 rb = rebase
 f = fetch
 co = checkout
 sw = switch
-
+amend = commit --amend --no-edit
+conflicts = diff --name-only --diff-filter=U
 lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all
 
 [init]
@@ -41,7 +47,7 @@ defaultBranch = main
 sort = version:refname
 
 [color]
-ui = true
+ui = auto
 
 [column]
 ui = auto
@@ -50,33 +56,19 @@ ui = auto
 autoSquash = true
 autoStash = true
 updateRefs = true
-rebase = true
 
 [merge]
 conflictstyle = zdiff3
 
 [commit]
 verbose = true
+# gpgsign = true
 
 [diff]
 algorithm = histogram
 colorMoved = plain
 mnemonicPrefix = true
 renames = true
-wordDiff = plain
-
-[rerere]
-enabled = true
-autoupdate = true
-
-[grep]
-patternType = perl
-
-[feature]
-experimental = true
-
-[branch]
-sort = committerdate
 
 [push]
 default = simple
@@ -90,3 +82,7 @@ all = true
 
 [help]
 autocorrect = prompt
+
+[rerere]
+enabled = true
+autoupdate = true
