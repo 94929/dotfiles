@@ -1,20 +1,13 @@
-# Taps
-tap "homebrew/bundle"
-tap "homebrew/cask"
-tap "homebrew/core"
-
+#
 # Binaries/Libraries
-brew "zsh"           # Default shell environment
-brew "vim"           # Text editor
+#
 brew "git"           # Version control system
 brew "git-lfs"       # Git extension for large files
 brew "mas"           # Mac App Store CLI
 brew "tmux"          # Terminal multiplexer
-brew "tree"          # Display directory tree
 brew "htop"          # Interactive process viewer
 brew "wget"          # Network file downloader
 brew "curl"          # Data transfer tool
-brew "mackup"        # Sync app settings to cloud
 brew "kubectl"       # Kubernetes command-line tool
 brew "helm"          # Kubernetes package manager
 brew "awscli"        # AWS command-line interface
@@ -23,55 +16,59 @@ brew "bat"           # Cat clone with syntax highlighting
 brew "dust"          # Disk usage analyzer (du alternative)
 brew "fd"            # Fast alternative to 'find'
 brew "fzf"           # Command-line fuzzy finder
-brew "tldr"          # Simplified man pages
 brew "jq"            # JSON processor
 brew "ripgrep"       # Fast alternative to 'grep'
 brew "1password-cli" # 1Password CLI
-brew "astro"         # Astro CLI (Web Framework or Airflow)
 brew "starship"      # Customizable shell prompt
 brew "eza"           # Modern replacement for 'ls'
 brew "uv"            # Fast Python package manager
 brew "gh"            # GitHub CLI
 brew "yq"            # Command-line YAML processor
 brew "direnv"        # Load env vars per directory
-brew "duckdb"        # Fast SQL on Parquet/CSV files
 brew "git-delta"     # Better git diff viewer
 brew "zoxide"        # A smarter cd command for your terminal
-brew "neovim"        #
+brew "neovim"        # Extensible Vim-based text editor
+brew "k9s"           # Terminal UI for managing Kubernetes clusters
+brew "bottom"        # Graphical process/system monitor (htop alternative)
+brew "lazygit"       # Simple terminal UI for git commands
+brew "tldr"          # Simplified and community-driven man pages
 
+#
 # Cask Applications
-cask "orbstack"
-cask "appcleaner"
-cask "notion"
-cask "raycast"
-cask "adguard"
-cask "antigravity"
-cask "slack"
-cask "ngrok"
-cask "tableplus"
-cask "figma"
-cask "lunar"
-cask "rize"
-cask "cleanshot"
-cask "transmit"
-cask "latest"
-cask "iterm2"
-cask "claude-code"
-cask "font-jetbrains-mono-nerd-font"
-cask "jordanbaird-ice"
-cask "1password"
-cask "keka"
-cask "voiceink"
-cask "logi-options+"
+#
+cask "orbstack"                      # Fast, light Docker and Linux VM manager
+cask "appcleaner"                    # Utility to uninstall apps and remove related files
+cask "notion"                        # Connected workspace for wiki, docs, and projects
+cask "raycast"                       # Faster and extendable launcher replacement
+cask "adguard"                       # System-wide ad and tracker blocking software
+cask "antigravity"                   # Internal project management tool
+cask "slack"                         # Business communication and collaboration platform
+cask "ngrok"                         # Reverse proxy for exposing local servers to the internet
+cask "tableplus"                     # Native GUI tool for relational databases
+cask "figma"                         # Collaborative interface design tool
+cask "lunar"                         # External monitor brightness and contrast control
+cask "rize"                          # AI-powered automatic time tracker
+cask "cleanshot"                     # Professional screen capturing and recording tool
+cask "transmit"                      # Robust file transfer client (FTP/SFTP/S3)
+cask "ghostty"                       # Fast, GPU-accelerated terminal emulator
+cask "claude-code"                   # Agentic AI coding tool by Anthropic
+cask "font-jetbrains-mono-nerd-font" # Developer font with a wide range of icons
+cask "jordanbaird-ice"               # Powerful menu bar manager for macOS
+cask "1password"                     # Secure password and identity manager
+cask "keka"                          # High-performance file archiver and extractor
+cask "voiceink"                      # AI-powered voice-to-text transcription tool
+cask "logi-options+"                 # Customization software for Logitech devices
 
+#
 # Appstore Applications
-mas "Allkdic", id: 1033453958
-mas "Movist", id: 461788075
-mas "Spark", id: 1176895641
-mas "KakaoTalk", id: 869223134
-mas "PDF Expert", id: 1055273043
-mas "Reeder", id: 1529448980
-mas "Hand Mirror", id: 1502839586
-mas "Microsoft PowerPoint", id: 462062816
-mas "Microsoft Excel", id: 462058435
-mas "Microsoft Word", id: 462054704
+#
+mas "Allkdic", id: 1033453958             # Dictionary app for quick Korean-English lookups
+mas "Movist", id: 461788075               # High-quality and native video player for macOS
+mas "Spark", id: 1176895641               # Smart and collaborative email client
+mas "KakaoTalk", id: 869223134            # South Korea's most popular messaging app
+mas "PDF Expert", id: 1055273043          # Fast and robust PDF reader and editor
+mas "Reeder", id: 1529448980              # Clean and elegant RSS feed reader
+mas "Hand Mirror", id: 1502839586         # Quick camera preview from the menu bar
+mas "Microsoft PowerPoint", id: 462062816 # Professional presentation and slide software
+mas "Microsoft Excel", id: 462058435      # Powerful spreadsheet and data analysis tool
+mas "Microsoft Word", id: 462054704       # Standard word processing and document editor
