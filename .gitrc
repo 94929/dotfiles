@@ -2,7 +2,6 @@
 name = Jinsung Ha
 email = jsung5381@naver.com
 username = 94929
-# signingkey = (1Password 사용 시 추가)
 
 [core]
 editor = nvim
@@ -62,7 +61,6 @@ conflictstyle = zdiff3
 
 [commit]
 verbose = true
-# gpgsign = true
 
 [diff]
 algorithm = histogram
