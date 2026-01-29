@@ -56,6 +56,7 @@ set -g @plugin 'tmux-plugins/tmux-yank'          # 시스템 클립보드 복사
 set -g @floax-bind 'F'
 set -g @floax-width '90%'
 set -g @floax-height '90%'
+set -g @floax-session-name 'floatx'
 
 # Online Status 설정
 set -g @online_icon "🌎"
@@ -78,9 +79,13 @@ run '~/.tmux/plugins/tpm/tpm'
 #
 # Popup Tools
 #
-bind s display-popup -E -w 90% -h 90% "pman session-picker"
-bind p display-popup -E -w 90% -h 90% "pman worktrees"
-bind w display-popup -E -w 90% -h 90% "pman command-palette"
-bind d display-popup -E -w 90% -h 90% "pman git-diff"
-bind G display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "lazygit" # Prefix + Shift + G
-bind H display-popup -E -w 90% -h 90% "htop"                              # Prefix + Shift + H
+bind G display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "lazygit"  # Prefix + G
+bind H display-popup -E -w 90% -h 90% "htop"                               # Prefix + H
+bind D display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "git diff" # Prefix + D
+bind F display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "nvim \$(fzf --preview 'bat --color=always {}')" # Prefix + F
+
+#
+# Worktree Tools
+#
+bind w display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "~/.local/bin/git-worktree-new"  # Prefix + w
+bind W display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "~/.local/bin/git-worktree-list" # Prefix + W
