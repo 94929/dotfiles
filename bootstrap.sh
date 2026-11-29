@@ -2,15 +2,11 @@
 
 # install packages using brew
 brew update
-brew tap homebrew/bundle
-brew bundle --file=.brewrc
+brew bundle --file=.brewrc || exit 1
 
-# install pure prompt
-npm install --global pure-prompt
-
-# if .mackup.cfg does not exist under the home directory, link one from here
-[ ! -f $HOME/.mackup.cfg ] && ln -nfs $PWD/.mackuprc $HOME/.mackup.cfg
-mackup restore
+# Install the Node.js major version used by this setup.
+fnm install 24 || exit 1
+fnm default 24 || exit 1
 
 # if .gitconfig does not exist under the home directory, link one from here
 [ ! -f $HOME/.gitconfig ] && ln -nfs $PWD/.gitrc $HOME/.gitconfig
@@ -25,7 +21,6 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 wget https://raw.githubusercontent.com/rupa/z/master/z.sh -O ~/.z
 ln -nfs $PWD/.aliases $HOME/.aliases && ln -nfs $PWD/.exports $HOME/.exports && ln -nfs $PWD/.zshrc $HOME/.zshrc
-source $HOME/.zshrc
 
 # source macOS configuration file
 source $PWD/.osxrc

@@ -22,6 +22,9 @@ brew "1password-cli" # 1Password CLI
 brew "starship"      # Customizable shell prompt
 brew "eza"           # Modern replacement for 'ls'
 brew "uv"            # Fast Python package manager
+brew "fnm"           # Node.js version manager
+brew "fvm"           # Flutter version manager
+brew "cocoapods"     # iOS dependency manager
 brew "gh"            # GitHub CLI
 brew "yq"            # Command-line YAML processor
 brew "direnv"        # Load env vars per directory
@@ -43,14 +46,20 @@ cask "raycast"                       # Faster and extendable launcher replacemen
 cask "adguard"                       # System-wide ad and tracker blocking software
 cask "antigravity"                   # Internal project management tool
 cask "slack"                         # Business communication and collaboration platform
-cask "ngrok"                         # Reverse proxy for exposing local servers to the internet
 cask "tableplus"                     # Native GUI tool for relational databases
 cask "figma"                         # Collaborative interface design tool
 cask "lunar"                         # External monitor brightness and contrast control
 cask "rize"                          # AI-powered automatic time tracker
 cask "cleanshot"                     # Professional screen capturing and recording tool
-cask "transmit"                      # Robust file transfer client (FTP/SFTP/S3)
-cask "ghostty"                       # Fast, GPU-accelerated terminal emulator
+cask "iterm2"                        # Terminal emulator for macOS
+cask "chatgpt"                       # ChatGPT desktop app
+cask "bruno"                         # API client
+cask "discord"                       # Chat and voice client
+cask "obsidian"                      # Markdown notes
+cask "openvpn-connect"               # VPN client
+cask "jetbrains-toolbox"             # JetBrains IDE installer
+cask "android-studio"                # Android IDE and SDK Manager
+cask "android-platform-tools"        # adb and fastboot
 cask "claude-code"                   # Agentic AI coding tool by Anthropic
 cask "font-jetbrains-mono-nerd-font" # Developer font with a wide range of icons
 cask "jordanbaird-ice"               # Powerful menu bar manager for macOS
@@ -62,13 +71,11 @@ cask "logi-options+"                 # Customization software for Logitech devic
 #
 # Appstore Applications
 #
-mas "Allkdic", id: 1033453958             # Dictionary app for quick Korean-English lookups
-mas "Movist", id: 461788075               # High-quality and native video player for macOS
+mas "Xcode", id: 497799835               # iOS and macOS development
+mas "Unclutter", id: 577085396           # Menu bar utility
 mas "Spark", id: 1176895641               # Smart and collaborative email client
 mas "KakaoTalk", id: 869223134            # South Korea's most popular messaging app
 mas "PDF Expert", id: 1055273043          # Fast and robust PDF reader and editor
-mas "Reeder", id: 1529448980              # Clean and elegant RSS feed reader
-mas "Hand Mirror", id: 1502839586         # Quick camera preview from the menu bar
 mas "Microsoft PowerPoint", id: 462062816 # Professional presentation and slide software
 mas "Microsoft Excel", id: 462058435      # Powerful spreadsheet and data analysis tool
 mas "Microsoft Word", id: 462054704       # Standard word processing and document editor
