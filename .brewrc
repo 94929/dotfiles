@@ -18,7 +18,6 @@ brew "fd"            # Fast alternative to 'find'
 brew "fzf"           # Command-line fuzzy finder
 brew "jq"            # JSON processor
 brew "ripgrep"       # Fast alternative to 'grep'
-brew "1password-cli" # 1Password CLI
 brew "starship"      # Customizable shell prompt
 brew "eza"           # Modern replacement for 'ls'
 brew "uv"            # Fast Python package manager
@@ -32,15 +31,12 @@ brew "git-delta"     # Better git diff viewer
 brew "zoxide"        # A smarter cd command for your terminal
 brew "neovim"        # Extensible Vim-based text editor
 brew "k9s"           # Terminal UI for managing Kubernetes clusters
-brew "bottom"        # Graphical process/system monitor (htop alternative)
-brew "lazygit"       # Simple terminal UI for git commands
-brew "tldr"          # Simplified and community-driven man pages
+brew "tlrc"          # tldr client for community-driven man pages
 
 #
 # Cask Applications
 #
 cask "orbstack"                      # Fast, light Docker and Linux VM manager
-cask "appcleaner"                    # Utility to uninstall apps and remove related files
 cask "notion"                        # Connected workspace for wiki, docs, and projects
 cask "raycast"                       # Faster and extendable launcher replacement
 cask "adguard"                       # System-wide ad and tracker blocking software
@@ -48,8 +44,6 @@ cask "antigravity"                   # Internal project management tool
 cask "slack"                         # Business communication and collaboration platform
 cask "tableplus"                     # Native GUI tool for relational databases
 cask "figma"                         # Collaborative interface design tool
-cask "lunar"                         # External monitor brightness and contrast control
-cask "rize"                          # AI-powered automatic time tracker
 cask "cleanshot"                     # Professional screen capturing and recording tool
 cask "iterm2"                        # Terminal emulator for macOS
 cask "chatgpt"                       # ChatGPT desktop app
@@ -64,6 +58,7 @@ cask "claude-code"                   # Agentic AI coding tool by Anthropic
 cask "font-jetbrains-mono-nerd-font" # Developer font with a wide range of icons
 cask "jordanbaird-ice"               # Powerful menu bar manager for macOS
 cask "1password"                     # Secure password and identity manager
+cask "1password-cli"                 # 1Password CLI
 cask "keka"                          # High-performance file archiver and extractor
 cask "voiceink"                      # AI-powered voice-to-text transcription tool
 cask "logi-options+"                 # Customization software for Logitech devices

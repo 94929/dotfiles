@@ -12,3 +12,38 @@ Open a new iTerm2 window after setup. The script installs Node.js 24 through `fn
 
 - Install [ego lite](https://www.egolite.ai/download) separately and complete its first-run setup.
 - Open Xcode and Android Studio to finish setup. Download simulator runtimes and emulator images as you need them.
+
+## Restore Raycast after reinstalling macOS
+
+Install Raycast and GitHub CLI if they aren't already installed.
+
+```sh
+brew install gh
+brew install --cask raycast
+```
+
+On a fresh Mac, sign in to GitHub with the account that owns the private backup. Follow the prompts to create or upload an SSH key.
+
+```sh
+gh auth login --hostname github.com --git-protocol ssh --web
+ssh -T git@github.com
+```
+
+When SSH asks you to trust GitHub for the first time, verify its host fingerprint against [GitHub's SSH fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). Successful authentication prints your account name.
+
+Clone the private `raycast-backup` repository from that account and open the export.
+
+```sh
+backup_owner="$(gh api user --jq .login)" &&
+restore_dir="$(mktemp -d)" &&
+git clone --depth 1 "git@github.com:${backup_owner}/raycast-backup.git" "$restore_dir/backup" &&
+open -R "$restore_dir/backup/settings.rayconfig"
+```
+
+In Raycast, run **Import Settings & Data**, pick the file revealed in Finder, enter the original export passphrase, and select **Settings, Aliases & Hotkeys**. Verify a known shortcut after import. The passphrase is required to decrypt the export.
+
+### Resume backups on the new Mac
+
+Save new exports from **Export Settings & Data** to `~/Documents/Raycast`. Include **Settings, Aliases & Hotkeys**. The old Mac's daily upload schedule was device-local. Recreate it on the new Mac to push the latest encrypted export as `settings.rayconfig` to the private repository over SSH. Raycast Free requires exporting manually.
+
+For an assistant helping with recovery, verify the GitHub account and SSH access first, then fetch the latest `settings.rayconfig` from the private repository. Have the user enter the Raycast export passphrase in Raycast.

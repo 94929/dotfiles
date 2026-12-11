@@ -1,30 +1,65 @@
 #!/usr/bin/env bash
+set -e
 
-# install packages using brew
-brew update
-brew bundle --file=.brewrc || exit 1
+cd "$(dirname "$0")"
+repo_dir=$PWD
 
-# Install the Node.js major version used by this setup.
-fnm install 24 || exit 1
-fnm default 24 || exit 1
+if [[ ${1:-} != --config-only ]]; then
+    brew update
+    brew bundle --file=.brewrc
+fi
 
-# if .gitconfig does not exist under the home directory, link one from here
-[ ! -f $HOME/.gitconfig ] && ln -nfs $PWD/.gitrc $HOME/.gitconfig
+fnm install 24
+fnm default 24
 
-# if .tmux.conf does not exist under the home directory, link one from here
-[ ! -f $HOME/.tmux.conf ] && ln -nfs $PWD/.tmuxrc $HOME/.tmux.conf
+checkout_dependency() {
+    local url=$1 commit=$2 destination=$3
+    if [[ -d "$destination" || -L "$destination" || -e "$destination" ]]; then
+        if [[ "$(git -C "$destination" rev-parse --show-toplevel 2>/dev/null)" == "$destination" &&
+              "$(git -C "$destination" rev-parse HEAD)" == "$commit" ]]; then
+            return
+        fi
+        printf 'Existing dependency differs: %s\n' "$destination" >&2
+        return 1
+    fi
+    local temporary
+    temporary=$(mktemp -d "${destination}.XXXXXX")
+    git -C "$temporary" init -q
+    git -C "$temporary" remote add origin "$url"
+    git -C "$temporary" fetch -q --depth=1 origin "$commit"
+    git -C "$temporary" checkout -q --detach FETCH_HEAD
+    mv "$temporary" "$destination"
+}
 
-# change default shell to zsh, install oh-my-zsh, link .zshrc
-chsh -s $(which zsh)
-sh -c "$(wget https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -)"
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-wget https://raw.githubusercontent.com/rupa/z/master/z.sh -O ~/.z
-ln -nfs $PWD/.aliases $HOME/.aliases && ln -nfs $PWD/.exports $HOME/.exports && ln -nfs $PWD/.zshrc $HOME/.zshrc
+checkout_dependency https://github.com/ohmyzsh/ohmyzsh.git \
+    8e3f188f0163b652e8c899bc47aae5ba66cfce45 "$HOME/.oh-my-zsh"
+custom_plugins="$HOME/.oh-my-zsh/custom/plugins"
+checkout_dependency https://github.com/zsh-users/zsh-syntax-highlighting.git \
+    71cc62871d79f0e68bfd6ccecbc624bb1a0ebbc2 "$custom_plugins/zsh-syntax-highlighting"
+checkout_dependency https://github.com/zsh-users/zsh-autosuggestions.git \
+    85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5 "$custom_plugins/zsh-autosuggestions"
+curl --fail --silent --show-error --location \
+    https://raw.githubusercontent.com/rupa/z/d37a763a6a30e1b32766fecc3b8ffd6127f8a0fd/z.sh \
+    --output "$HOME/.z"
 
-# source macOS configuration file
-source $PWD/.osxrc
+git submodule update --init --recursive
+(cd vimrc && bash setup.sh)
 
-# install vimrc
-git submodule update --recursive --remote
-bash $PWD/vimrc/setup.sh
+if [[ "$SHELL" != */zsh ]]; then
+    chsh -s /bin/zsh
+fi
+
+[[ -e "$HOME/.gitconfig" || -L "$HOME/.gitconfig" ]] || ln -s "$repo_dir/.gitrc" "$HOME/.gitconfig"
+[[ -e "$HOME/.tmux.conf" || -L "$HOME/.tmux.conf" ]] || ln -s "$repo_dir/.tmuxrc" "$HOME/.tmux.conf"
+ln -nfs "$repo_dir/.aliases" "$HOME/.aliases"
+ln -nfs "$repo_dir/.exports" "$HOME/.exports"
+if [[ "$(readlink "$HOME/.zshrc" 2>/dev/null || true)" != "$repo_dir/.zshrc" ]]; then
+    if [[ -e "$HOME/.zshrc" || -L "$HOME/.zshrc" ]]; then
+        cp -pL "$HOME/.zshrc" "$(mktemp "$HOME/.zshrc.backup.XXXXXX")"
+    fi
+    ln -nfs "$repo_dir/.zshrc" "$HOME/.zshrc"
+fi
+
+if [[ ${DOTFILES_DEFER_MACOS:-0} != 1 ]]; then
+    bash "$repo_dir/.osxrc"
+fi

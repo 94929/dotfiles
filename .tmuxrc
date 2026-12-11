@@ -74,12 +74,11 @@ set -g status-right "#[fg=black,nobold]| #[fg=black]#{pane_current_path} #[fg=bl
 #
 # TPM 초기화
 #
-run '~/.tmux/plugins/tpm/tpm'
+if-shell 'test -x "$HOME/.tmux/plugins/tpm/tpm"' 'run-shell "~/.tmux/plugins/tpm/tpm"'
 
 #
 # Popup Tools
 #
-bind G display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "lazygit"  # Prefix + G
 bind H display-popup -E -w 90% -h 90% "htop"                               # Prefix + H
 bind D display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "git diff" # Prefix + D
 bind F display-popup -E -d "#{pane_current_path}" -w 90% -h 90% "nvim \$(fzf --preview 'bat --color=always {}')" # Prefix + F

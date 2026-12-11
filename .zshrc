@@ -1,9 +1,12 @@
+export PATH="$HOME/.local/bin:$PATH"
+
 # Load environment variables and aliases
 source ~/.exports
 source ~/.aliases
 
 # Oh-My-Zsh configuration
 export ZSH="$HOME/.oh-my-zsh"
+zstyle ':omz:update' mode disabled
 ZSH_THEME="" # Using Starship instead
 
 # Plugin list
@@ -41,8 +44,3 @@ fkill() {
         echo $pid | xargs kill -${1:-9}
     fi
 }
-
-# Right Command to F18 mapping (for Korean Toggle)
-if [[ $(hidutil property --get "UserKeyMapping" | grep "0x7000000e7") == "" ]]; then
-    hidutil property --set '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x7000000e7,"HIDKeyboardModifierMappingDst":0x70000006d}]}' > /dev/null 2>&1
-fi
