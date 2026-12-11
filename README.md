@@ -15,7 +15,7 @@ Open a new iTerm2 window after setup. The script installs Node.js 24 through `fn
 
 ## Ghostty
 
-Setup installs Ghostty and starts it in the background at login. Press **Option + backtick** to show or hide its windows. After a fresh macOS installation, enable Ghostty in **System Settings → Privacy & Security → Accessibility** so the shortcut works from other apps. If needed, quit and reopen Ghostty after granting access.
+Setup installs Ghostty and starts it in the background at login. Press **Option + backtick** to toggle the Quick Terminal at the bottom of the primary display. It uses 85% of the display height and 92% of its width. After a fresh macOS installation, enable Ghostty in **System Settings → Privacy & Security → Accessibility** so the shortcut works from other apps. If needed, quit and reopen Ghostty after granting access.
 
 Run `bash setup-ghostty.sh` to apply just this part after Ghostty is installed. If you already have a custom `config.ghostty`, copy the keybinding from the repository's `ghostty.config` into your config.
 
