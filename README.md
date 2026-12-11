@@ -19,6 +19,12 @@ Setup installs Ghostty and starts it in the background at login. Press **Option 
 
 Run `bash setup-ghostty.sh` to apply just this part after Ghostty is installed. If you already have a custom `config.ghostty`, copy the keybinding from the repository's `ghostty.config` into your config.
 
+## Korean input shortcut
+
+Setup enables ABC and 2-Set Korean, maps Right Command to F18 with `hidutil`, and sets F18 to switch to the previous input source. A LaunchAgent applies the mapping at login and reapplies it every five seconds to recover from keyboard reconnects. This starts in the signed-in macOS session.
+
+Run `bash setup-korean-input.sh` to apply just this part from your logged-in macOS session.
+
 ## Restore Raycast after reinstalling macOS
 
 Install Raycast and GitHub CLI if they aren't already installed.

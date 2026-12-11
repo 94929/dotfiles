@@ -13,6 +13,7 @@ fnm install 24
 fnm default 24
 
 bash "$repo_dir/setup-ghostty.sh"
+bash "$repo_dir/setup-korean-input.sh"
 
 checkout_dependency() {
     local url=$1 commit=$2 destination=$3
