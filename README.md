@@ -25,6 +25,33 @@ Setup enables ABC and 2-Set Korean, maps Right Command to F18 with `hidutil`, an
 
 Run `bash setup-korean-input.sh` to apply just this part from your logged-in macOS session.
 
+## Reconnect to the Japan Tailscale exit node
+
+Setup installs the standalone Tailscale app. Open it, approve the macOS VPN configuration if prompted, then sign in with the account that owns the Japan EC2 instance.
+
+```sh
+open -a Tailscale
+tailscale_cli=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+"$tailscale_cli" login
+```
+
+Complete device approval in the browser. Then list the available exit nodes and copy the Tailscale IP for the Japan EC2 instance.
+
+```sh
+"$tailscale_cli" exit-node list
+printf 'Japan EC2 Tailscale IP: '
+read -r exit_node_ip
+"$tailscale_cli" set --exit-node="${exit_node_ip:?Enter the EC2 Tailscale IP}"
+```
+
+Check the public IPv4 address and confirm the country code is `loc=JP`.
+
+```sh
+curl -4fsS https://www.cloudflare.com/cdn-cgi/trace | rg '^(ip|loc)='
+```
+
+Clear the exit node with `"$tailscale_cli" set --exit-node=`. If the EC2 instance is missing from the list, check that it is online and approved as an exit node in the [Tailscale admin console](https://console.tailscale.com/admin/machines).
+
 ## Restore Raycast after reinstalling macOS
 
 Install Raycast and GitHub CLI if they aren't already installed.
