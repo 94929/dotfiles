@@ -51,7 +51,7 @@ cask "chatgpt"                       # ChatGPT desktop app
 cask "bruno"                         # API client
 cask "discord"                       # Chat and voice client
 cask "obsidian"                      # Markdown notes
-cask "openvpn-connect"               # VPN client
+cask "tailscale-app"                 # Tailscale VPN client
 cask "jetbrains-toolbox"             # JetBrains IDE installer
 cask "android-studio"                # Android IDE and SDK Manager
 cask "android-platform-tools"        # adb and fastboot
