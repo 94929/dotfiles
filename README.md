@@ -13,6 +13,12 @@ Open a new iTerm2 window after setup. The script installs Node.js 24 through `fn
 - Install [ego lite](https://www.egolite.ai/download) separately and complete its first-run setup.
 - Open Xcode and Android Studio to finish setup. Download simulator runtimes and emulator images as you need them.
 
+## Ghostty
+
+Setup installs Ghostty and starts it in the background at login. Press **Option + backtick** to show or hide its windows. After a fresh macOS installation, enable Ghostty in **System Settings → Privacy & Security → Accessibility** so the shortcut works from other apps. If needed, quit and reopen Ghostty after granting access.
+
+Run `bash setup-ghostty.sh` to apply just this part after Ghostty is installed. If you already have a custom `config.ghostty`, copy the keybinding from the repository's `ghostty.config` into your config.
+
 ## Restore Raycast after reinstalling macOS
 
 Install Raycast and GitHub CLI if they aren't already installed.

@@ -46,6 +46,7 @@ cask "tableplus"                     # Native GUI tool for relational databases
 cask "figma"                         # Collaborative interface design tool
 cask "cleanshot"                     # Professional screen capturing and recording tool
 cask "iterm2"                        # Terminal emulator for macOS
+cask "ghostty"                       # Terminal with a global hotkey
 cask "chatgpt"                       # ChatGPT desktop app
 cask "bruno"                         # API client
 cask "discord"                       # Chat and voice client

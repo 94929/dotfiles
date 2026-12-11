@@ -12,6 +12,8 @@ fi
 fnm install 24
 fnm default 24
 
+bash "$repo_dir/setup-ghostty.sh"
+
 checkout_dependency() {
     local url=$1 commit=$2 destination=$3
     if [[ -d "$destination" || -L "$destination" || -e "$destination" ]]; then
