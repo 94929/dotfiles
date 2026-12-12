@@ -1,0 +1,40 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "dotfiles-tools",
+  "version": "0.1.0",
+  "private": true,
+  "title": "Dotfiles Tools",
+  "description": "Local commands for working with a macOS dotfiles checkout.",
+  "icon": "icon.png",
+  "author": "local",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Developer Tools"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "commands": [
+    {
+      "name": "open-dotfiles",
+      "title": "Open Dotfiles",
+      "description": "Open the local dotfiles folder in Finder.",
+      "mode": "no-view"
+    }
+  ],
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build -e dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@raycast/api": "2.16.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}

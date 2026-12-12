@@ -107,3 +107,16 @@ In Raycast, run **Import Settings & Data**, pick the file revealed in Finder, en
 Save new exports from **Export Settings & Data** to `~/Documents/Raycast`. Include **Settings, Aliases & Hotkeys**. The old Mac's daily upload schedule was device-local. Recreate it on the new Mac to push the latest encrypted export as `settings.rayconfig` to the private repository over SSH. Raycast Free requires exporting manually.
 
 For an assistant helping with recovery, verify the GitHub account and SSH access first, then fetch the latest `settings.rayconfig` from the private repository. Have the user enter the Raycast export passphrase in Raycast.
+
+## Develop Raycast extensions
+
+Each extension under `raycast-extensions/` has its own Node version and npm lockfile. To load the example locally:
+
+```sh
+cd raycast-extensions/dotfiles-tools
+fnm install
+npm ci
+npm run dev
+```
+
+Search for **Open Dotfiles** in Raycast. Run `npm run typecheck` and `npm run build` before committing. Keep personal extensions and credentials in a private checkout.
