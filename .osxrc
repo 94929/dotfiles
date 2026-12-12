@@ -23,6 +23,22 @@ defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 # Disable auto-correct
 defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 
+# Hide widgets on the desktop, and show a 24-hour clock with seconds.
+defaults write com.apple.WindowManager StandardHideWidgets -bool true
+defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
+defaults write com.apple.menuextra.clock Show24Hour -bool true
+defaults write com.apple.menuextra.clock ShowAMPM -bool false
+defaults write com.apple.menuextra.clock ShowDate -int 2
+defaults write com.apple.menuextra.clock ShowDayOfWeek -bool false
+defaults write com.apple.menuextra.clock ShowSeconds -bool true
+
+# Use Itsycal for the compact menu-bar date.
+defaults write com.mowglii.ItsycalApp ClockFormat -string yyMMdd
+defaults write com.mowglii.ItsycalApp HideIcon -bool true
+
+# Free Command-Space for Raycast while retaining other system shortcuts.
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><false/></dict>'
+
 # Show bluetooth and volume icon on menubar
 defaults write com.apple.systemuiserver menuExtras -array \
 "/System/Library/CoreServices/Menu Extras/Bluetooth.menu" \
@@ -31,6 +47,11 @@ defaults write com.apple.systemuiserver menuExtras -array \
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
 ###############################################################################
+
+# Repeat letters and navigation keys quickly when held down.
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+defaults write NSGlobalDomain KeyRepeat -int 2
+defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
 # Trackpad: enable tap to click for this user and for the login screen
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
@@ -50,9 +71,9 @@ defaults write com.apple.BluetoothAudioAgent "Apple Bitpool Min (editable)" -int
 # Energy saving                                                               #
 ###############################################################################
 
-# Never go into computer sleep mode
+# Keep the display on while connected to wall power.
 if [[ ${DOTFILES_DEFER_ADMIN:-0} != 1 ]]; then
-    sudo systemsetup -setcomputersleep Off > /dev/null
+    sudo /usr/bin/pmset -c displaysleep 0 || exit 1
 fi
 
 ###############################################################################
@@ -65,6 +86,10 @@ defaults write com.apple.screensaver askForPasswordDelay -int 0
 
 # Save screenshots to Dropbox 
 defaults write com.apple.screencapture location -string "${HOME}/Dropbox/Screenshots"
+
+# Set the export location for the manually installed CleanShot X 4.
+mkdir -p "$HOME/Screenshot"
+defaults write pl.maketheweb.cleanshotx exportPath -string "$HOME/Screenshot"
 
 # Save screenshots in PNG format (other options: BMP, GIF, JPG, PDF, TIFF)
 defaults write com.apple.screencapture type -string "png"
@@ -147,6 +172,7 @@ defaults write com.apple.dock show-recents -bool false
 
 # Change the dock default location
 defaults write com.apple.dock orientation -string left
+defaults write com.apple.dock autohide -bool false
 
 # Change the dock opening delay
 defaults write com.apple.dock autohide-delay -float 0
@@ -257,3 +283,6 @@ defaults write com.apple.messageshelper.MessageController SOInputLineSettings -d
 # Disable continuous spell checking
 defaults write com.apple.messageshelper.MessageController SOInputLineSettings -dict-add "continuousSpellCheckingEnabled" -bool false
 
+# Refresh the shortcuts and reload the menu bar and Dock preferences.
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+killall Dock ControlCenter SystemUIServer 2>/dev/null || true

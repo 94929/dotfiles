@@ -13,6 +13,14 @@ Open a new iTerm2 window after setup. The script installs Node.js 24 through `fn
 - Install [ego lite](https://www.egolite.ai/download) separately and complete its first-run setup.
 - Open Xcode and Android Studio to finish setup. Download simulator runtimes and emulator images as you need them.
 
+## macOS preferences after reinstall
+
+Run bootstrap from your logged-in macOS session. It applies fast key repeat, the 24-hour menu-bar clock with seconds, the Itsycal `yyMMdd` date, a left Dock, hidden desktop widgets, and the display sleep timeout. Enter your administrator password when prompted for the display setting. Log out and back in if held keys still show the accent menu.
+
+- **Raycast** — Import the settings backup below or set **General → Raycast Hotkey** to **Command + Space**. Bootstrap frees that shortcut from Spotlight.
+- **Itsycal** — Add Google under **System Settings → Internet Accounts** and enable Calendars. Allow Itsycal to access calendars, then select the Google calendar under **Itsycal → Settings → Events**. Enable **Launch at login** under General if you want the date on each login.
+- **CleanShot X 4** — Install and activate it with your existing license. Bootstrap creates `~/Screenshot` and sets it as the export location. If CleanShot is already running, reopen it and check **General → Export location**.
+
 ## Ghostty
 
 Setup installs Ghostty and starts it in the background at login. Press **Option + backtick** to toggle the Quick Terminal at the bottom of the primary display. It uses 85% of the display height and 92% of its width. After a fresh macOS installation, enable Ghostty in **System Settings → Privacy & Security → Accessibility** so the shortcut works from other apps. If needed, quit and reopen Ghostty after granting access.

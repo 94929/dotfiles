@@ -39,6 +39,7 @@ brew "tlrc"          # tldr client for community-driven man pages
 cask "orbstack"                      # Fast, light Docker and Linux VM manager
 cask "notion"                        # Connected workspace for wiki, docs, and projects
 cask "raycast"                       # Faster and extendable launcher replacement
+cask "itsycal"                       # Menu bar calendar
 cask "adguard"                       # System-wide ad and tracker blocking software
 cask "antigravity"                   # Internal project management tool
 cask "slack"                         # Business communication and collaboration platform
