@@ -12,3 +12,6 @@ export COLORTERM=truecolor
 # Default Python outside project environments. uv projects use their own .venv.
 unset UV_PROJECT_ENVIRONMENT
 export PATH="$HOME/.local/share/venvs/python314-base/bin:$PATH"
+
+# Toolchain executables. Repository pins select the project versions.
+export PATH="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/rustup/bin:${FVM_CACHE_PATH:-$HOME/fvm}/default/bin:$PATH"

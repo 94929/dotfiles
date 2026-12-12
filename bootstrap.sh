@@ -20,6 +20,15 @@ if [[ ! -x "$python_base/bin/python" ]]; then
     uv venv --python 3.14 "$python_base"
 fi
 
+"$(brew --prefix rustup)/bin/rustup" default stable
+
+code --install-extension ms-python.python \
+    --install-extension ms-python.vscode-pylance \
+    --install-extension rust-lang.rust-analyzer \
+    --install-extension Dart-Code.flutter \
+    --install-extension dbaeumer.vscode-eslint \
+    --install-extension esbenp.prettier-vscode
+
 bash "$repo_dir/setup-ghostty.sh"
 bash "$repo_dir/setup-korean-input.sh"
 

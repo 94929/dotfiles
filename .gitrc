@@ -1,7 +1,5 @@
-[user]
-name = Jinsung Ha
-email = jsung5381@naver.com
-username = 94929
+[include]
+path = ~/.gitconfig.local
 
 [core]
 editor = nvim

@@ -22,6 +22,7 @@ brew "starship"      # Customizable shell prompt
 brew "eza"           # Modern replacement for 'ls'
 brew "uv"            # Fast Python package manager
 brew "fnm"           # Node.js version manager
+brew "rustup"        # Rust toolchain manager
 brew "fvm"           # Flutter version manager
 brew "cocoapods"     # iOS dependency manager
 brew "gh"            # GitHub CLI
@@ -46,6 +47,7 @@ cask "slack"                         # Business communication and collaboration 
 cask "tableplus"                     # Native GUI tool for relational databases
 cask "figma"                         # Collaborative interface design tool
 cask "iterm2"                        # Terminal emulator for macOS
+cask "visual-studio-code"           # Code editor
 cask "ghostty"                       # Terminal with a global hotkey
 cask "chatgpt"                       # ChatGPT desktop app
 cask "bruno"                         # API client

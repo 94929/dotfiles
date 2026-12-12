@@ -13,14 +13,18 @@ Open a new iTerm2 window after setup. The script installs Node.js 24 through `fn
 - Install [ego lite](https://www.egolite.ai/download) separately and complete its first-run setup.
 - Open Xcode and Android Studio to finish setup. Download simulator runtimes and emulator images as you need them.
 
-## Development on this Mac
+## Project development
 
-Keep each project's toolchain versions, dependencies, and lockfiles in that project. Follow the repository's existing pins and package manager. For a new project, record the chosen versions so another checkout can recreate the environment.
+Bootstrap installs the language managers and VS Code extensions. Follow each repository's existing tool versions, package manager, and lockfiles. On new projects, record the versions in the repository.
 
-- **Python** — Use `uv`. Python 3.14 is the base interpreter for standalone commands. For projects, use `uv python pin <version>`, `uv sync`, and `uv run …`. Project dependencies live in that project's `.venv`, with `pyproject.toml` and `uv.lock` recording how to recreate it.
-- **Node.js, React, and Next.js** — Use `fnm`. Node 24 is the machine default. Put the project version in `.node-version` or keep its existing `.nvmrc`. Use the package manager indicated by the project and install from its lockfile.
-- **Rust** — Use `rustup` and Cargo. Keep Rust toolchain requirements in `rust-toolchain.toml` when the project needs a pin. Use the project's Cargo manifest and lockfile.
-- **Flutter** — Use FVM. Keep the SDK version in `.fvmrc`, run `fvm install`, and run Flutter commands through `fvm flutter`. In VS Code, use the project's `.fvm/flutter_sdk` if that project pins a Flutter version.
+| Stack | Project files | Run commands with |
+| --- | --- | --- |
+| Python | `.python-version`, `pyproject.toml`, `uv.lock` | `uv sync`, `uv run` |
+| Node.js, React, Next.js | `.node-version` or `.nvmrc`, package-manager lockfile | `fnm install`, then the project's package manager |
+| Rust | `rust-toolchain.toml` when pinned, `Cargo.toml`, `Cargo.lock` | `cargo` |
+| Flutter | `.fvmrc`, `pubspec.yaml`, `pubspec.lock` for apps | `fvm install`, `fvm flutter` |
+
+In VS Code, select the project's `.venv` or `.fvm/flutter_sdk` when needed.
 
 ## macOS preferences after reinstall
 
