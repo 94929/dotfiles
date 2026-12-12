@@ -56,7 +56,6 @@ cask "android-studio"                # Android IDE and SDK Manager
 cask "android-platform-tools"        # adb and fastboot
 cask "claude-code"                   # Agentic AI coding tool by Anthropic
 cask "font-jetbrains-mono-nerd-font" # Developer font with a wide range of icons
-cask "jordanbaird-ice"               # Powerful menu bar manager for macOS
 cask "1password"                     # Secure password and identity manager
 cask "1password-cli"                 # 1Password CLI
 cask "keka"                          # High-performance file archiver and extractor
