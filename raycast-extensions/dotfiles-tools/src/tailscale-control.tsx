@@ -5,7 +5,15 @@ import { useEffect, useState } from "react";
 
 const appPath = "/Applications/Tailscale.app";
 const tailscale = `${appPath}/Contents/MacOS/Tailscale`;
-const run = promisify(execFile);
+const exec = promisify(execFile);
+
+function runTailscale(args: string[], timeout: number) {
+  return exec(tailscale, args, {
+    env: { ...process.env, TAILSCALE_BE_CLI: "1" },
+    timeout,
+    maxBuffer: 8 * 1024 * 1024,
+  });
+}
 
 type Peer = {
   ID: string;
@@ -22,16 +30,13 @@ type Status = {
 };
 
 async function readStatus(): Promise<Status> {
-  const { stdout } = await run(tailscale, ["status", "--json"], {
-    timeout: 5000,
-    maxBuffer: 8 * 1024 * 1024,
-  });
+  const { stdout } = await runTailscale(["status", "--json"], 5000);
   return JSON.parse(stdout) as Status;
 }
 
 function describeConnection(status: Status | undefined) {
   if (!status) {
-    return { title: "Status unavailable", subtitle: "Check that Tailscale is installed", icon: Icon.Warning, color: Color.Yellow };
+    return { title: "Status unavailable", subtitle: "Open Tailscale and refresh", icon: Icon.Warning, color: Color.Yellow };
   }
   if (status.BackendState === "Stopped") {
     return { title: "Tailscale off", subtitle: "Disconnected", icon: Icon.Power, color: Color.SecondaryText };
@@ -91,7 +96,7 @@ export default function TailscaleControl() {
       const current = await readStatus();
       if (current.BackendState === "Stopped" || current.BackendState === "Running") {
         const command = current.BackendState === "Running" ? "down" : "up";
-        await run(tailscale, [command], { timeout: 15000 });
+        await runTailscale([command], 15000);
       }
     } catch {
       await showToast({ style: Toast.Style.Failure, title: "Could not finish changing Tailscale", message: "Check the current connection below." });
