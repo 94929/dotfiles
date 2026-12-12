@@ -13,6 +13,15 @@ Open a new iTerm2 window after setup. The script installs Node.js 24 through `fn
 - Install [ego lite](https://www.egolite.ai/download) separately and complete its first-run setup.
 - Open Xcode and Android Studio to finish setup. Download simulator runtimes and emulator images as you need them.
 
+## Development on this Mac
+
+Keep each project's toolchain versions, dependencies, and lockfiles in that project. Follow the repository's existing pins and package manager. For a new project, record the chosen versions so another checkout can recreate the environment.
+
+- **Python** — Use `uv`. Python 3.14 is the base interpreter for standalone commands. For projects, use `uv python pin <version>`, `uv sync`, and `uv run …`. Project dependencies live in that project's `.venv`, with `pyproject.toml` and `uv.lock` recording how to recreate it.
+- **Node.js, React, and Next.js** — Use `fnm`. Node 24 is the machine default. Put the project version in `.node-version` or keep its existing `.nvmrc`. Use the package manager indicated by the project and install from its lockfile.
+- **Rust** — Use `rustup` and Cargo. Keep Rust toolchain requirements in `rust-toolchain.toml` when the project needs a pin. Use the project's Cargo manifest and lockfile.
+- **Flutter** — Use FVM. Keep the SDK version in `.fvmrc`, run `fvm install`, and run Flutter commands through `fvm flutter`. In VS Code, use the project's `.fvm/flutter_sdk` if that project pins a Flutter version.
+
 ## macOS preferences after reinstall
 
 Run bootstrap from your logged-in macOS session. It applies fast key repeat, the 24-hour menu-bar clock with seconds, the Itsycal `yyMMdd` date, a left Dock, hidden desktop widgets, and the display sleep timeout. Enter your administrator password when prompted for the display setting. Log out and back in if held keys still show the accent menu.
