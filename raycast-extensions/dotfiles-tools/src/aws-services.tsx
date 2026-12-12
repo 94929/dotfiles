@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Icon, List } from "@raycast/api";
+import { Action, ActionPanel, Color, Icon, List } from "@raycast/api";
 
 type Service = [title: string, path: string, ...keywords: string[]];
 
@@ -75,6 +75,40 @@ const sections: Record<string, Service[]> = {
   "AWS Console": [["Console Home", "/console/home", "all services", "aws home"]],
 };
 
+const sectionIcons: Record<string, { source: Icon; tintColor: Color }> = {
+  "Compute and Containers": { source: Icon.ComputerChip, tintColor: Color.Orange },
+  "Storage and Databases": { source: Icon.HardDrive, tintColor: Color.Green },
+  "Networking and Content Delivery": { source: Icon.Network, tintColor: Color.Purple },
+  "Security and Identity": { source: Icon.Shield, tintColor: Color.Red },
+  "Operations and Developer Tools": { source: Icon.Gear, tintColor: Color.Blue },
+  "Application Integration and Analytics": { source: Icon.BarChart, tintColor: Color.Magenta },
+  "AWS Console": { source: Icon.Cloud, tintColor: Color.Orange },
+};
+
+const serviceIcons: Record<string, Icon> = {
+  EC2: Icon.ComputerChip,
+  Lambda: Icon.Bolt,
+  ECS: Icon.Box,
+  EKS: Icon.Box,
+  ECR: Icon.Folder,
+  S3: Icon.Folder,
+  "AWS Backup": Icon.Clock,
+  "Route 53": Icon.Globe,
+  CloudFront: Icon.Cloud,
+  "API Gateway": Icon.Code,
+  IAM: Icon.Key,
+  KMS: Icon.Key,
+  "Secrets Manager": Icon.Lock,
+  CloudWatch: Icon.BarChart,
+  CodeBuild: Icon.Terminal,
+  CodePipeline: Icon.Code,
+  Billing: Icon.CreditCard,
+  "Cost Explorer": Icon.BarChart,
+  SNS: Icon.Bell,
+  SES: Icon.Envelope,
+  SQS: Icon.List,
+};
+
 export default function AwsServices() {
   return (
     <List searchBarPlaceholder="Search AWS services…">
@@ -84,7 +118,7 @@ export default function AwsServices() {
             <List.Item
               key={title}
               title={title}
-              icon={Icon.Globe}
+              icon={{ ...sectionIcons[section], source: serviceIcons[title] ?? sectionIcons[section].source }}
               keywords={keywords}
               actions={
                 <ActionPanel>
