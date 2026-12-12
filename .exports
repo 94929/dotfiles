@@ -9,5 +9,6 @@ export VISUAL='nvim';
 # Terminal Color
 export COLORTERM=truecolor
 
-# uv
-export UV_PROJECT_ENVIRONMENT=$HOME/.venvs
+# Default Python outside project environments. uv projects use their own .venv.
+unset UV_PROJECT_ENVIRONMENT
+export PATH="$HOME/.local/share/venvs/python314-base/bin:$PATH"

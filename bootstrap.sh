@@ -12,6 +12,14 @@ fi
 fnm install 24
 fnm default 24
 
+uv python install 3.14
+uv python pin --global 3.14
+python_base="$HOME/.local/share/venvs/python314-base"
+if [[ ! -x "$python_base/bin/python" ]]; then
+    mkdir -p "$(dirname "$python_base")"
+    uv venv --python 3.14 "$python_base"
+fi
+
 bash "$repo_dir/setup-ghostty.sh"
 bash "$repo_dir/setup-korean-input.sh"
 
