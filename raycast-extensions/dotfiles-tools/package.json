@@ -22,6 +22,12 @@
       "title": "Open Dotfiles",
       "description": "Open the local dotfiles folder in Finder.",
       "mode": "no-view"
+    },
+    {
+      "name": "aws-services",
+      "title": "AWS Services",
+      "description": "Search AWS services and open their consoles in your default browser.",
+      "mode": "view"
     }
   ],
   "scripts": {
