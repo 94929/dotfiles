@@ -28,6 +28,13 @@
       "title": "AWS Services",
       "description": "Search AWS services and open their consoles in your default browser.",
       "mode": "view"
+    },
+    {
+      "name": "tailscale-control",
+      "title": "Tailscale",
+      "icon": "tailscale-control.png",
+      "description": "Check the connection and exit node, then connect or disconnect.",
+      "mode": "view"
     }
   ],
   "scripts": {
