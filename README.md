@@ -119,6 +119,10 @@ Save new exports from **Export Settings & Data** to `~/Documents/Raycast`. Inclu
 
 For an assistant helping with recovery, verify the GitHub account and SSH access first, then fetch the latest `settings.rayconfig` from the private repository. Have the user enter the Raycast export passphrase in Raycast.
 
+## Restore Silicon Monitor
+
+Bootstrap builds the pinned private extension with Node 24. After setting up GitHub SSH access and Raycast, retry with `bash ~/.dotfiles/setup-silicon-monitor.sh`. Existing checkouts with local edits or a different revision are preserved. Restore the Raycast hotkeys from your latest settings export or assign Hyper+J to Silicon Monitor and Hyper+K to Silicon Processes in Raycast settings. Check that the previous commands no longer own the keys.
+
 ## Develop Raycast extensions
 
 Each extension under `raycast-extensions/` has its own Node version and npm lockfile. To load the example locally:

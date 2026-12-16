@@ -81,6 +81,9 @@ if [[ "$(readlink "$HOME/.zshrc" 2>/dev/null || true)" != "$repo_dir/.zshrc" ]];
 fi
 
 if [[ ${DOTFILES_DEFER_MACOS:-0} != 1 ]]; then
+    if ! bash "$repo_dir/setup-silicon-monitor.sh"; then
+        echo "Silicon Monitor setup pending. Retry after Raycast and private repository access are ready." >&2
+    fi
     bash "$repo_dir/setup-galaxy-tab.sh"
     bash "$repo_dir/.osxrc"
 fi
