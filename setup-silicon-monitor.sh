@@ -2,7 +2,7 @@
 set -euo pipefail
 
 remote=git@github.com:94929/SiliconMonitor.git
-revision=2f2aac66adc41932ff6c652af871ed9e52d936f8
+revision=89eedac440942734c47347439ff39e542a9e859c
 dest="$HOME/Developer/SiliconMonitor"
 export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=yes"
 
