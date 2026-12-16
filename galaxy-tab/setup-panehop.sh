@@ -38,10 +38,36 @@ verify_app() {
         codesign --verify -R="$requirement" "$1"
 }
 
+ensure_login() {
+    # Keep the previous installer’s LaunchAgent as the sole startup mechanism if present.
+    local label=local.dotfiles.panehop-login
+    local plist="$HOME/Library/LaunchAgents/$label.plist"
+    local domain="gui/$(id -u)"
+    if [[ -e "$plist" || -L "$plist" ]]; then
+        [[ "$(plutil -extract ProgramArguments.3 raw "$plist")" == "$app" ]]
+        if ! launchctl print "$domain/$label" >/dev/null 2>&1; then
+            launchctl bootstrap "$domain" "$plist"
+        fi
+        return
+    fi
+    osascript - "$app" <<'APPLESCRIPT'
+on run argv
+    set appPath to item 1 of argv
+    tell application "System Events"
+        if exists (login items whose path is appPath) then return
+        if exists login item "PaneHop" then error "Check the existing PaneHop login item path."
+        make new login item at end with properties {path:appPath, hidden:false}
+        if not (exists (login items whose path is appPath)) then error "PaneHop login registration failed."
+    end tell
+end run
+APPLESCRIPT
+}
+
 if [[ -e "$app" || -L "$app" ]]; then
     verify_app "$app"
     if [[ ! -f "$receipt" ]]; then
         printf '%s\n' 'Keeping the independently installed PaneHop.'
+        ensure_login
         exit 0
     fi
 fi
@@ -90,24 +116,5 @@ if ! defaults read "$bundle_id" smooth60 >/dev/null 2>&1; then
     defaults write "$bundle_id" smooth60 -bool false
 fi
 
-label=local.dotfiles.panehop-login
-domain="gui/$(id -u)"
-launch_dir="$HOME/Library/LaunchAgents"
-plist="$launch_dir/$label.plist"
-if launchctl print "$domain/$label" >/dev/null 2>&1; then
-    exit 0
-fi
-if [[ ! -e "$plist" && ! -L "$plist" ]]; then
-    mkdir -p "$launch_dir"
-    pending=$(mktemp "$launch_dir/$label.XXXXXX")
-    plutil -create xml1 "$pending"
-    plutil -insert Label -string "$label" "$pending"
-    plutil -insert ProgramArguments -json '["/usr/bin/open","-g","-a"]' "$pending"
-    plutil -insert ProgramArguments.3 -string "$app" "$pending"
-    plutil -insert RunAtLoad -bool YES "$pending"
-    plutil -lint "$pending"
-    chmod 644 "$pending"
-    mv "$pending" "$plist"
-fi
-[[ "$(plutil -extract ProgramArguments.3 raw "$plist")" == "$app" ]]
-launchctl bootstrap "$domain" "$plist"
+ensure_login
+if ! pgrep -x PaneHop >/dev/null; then open -g "$app"; fi
