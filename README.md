@@ -73,6 +73,16 @@ curl -4fsS https://www.cloudflare.com/cdn-cgi/trace | rg '^(ip|loc)='
 
 Clear the exit node with `"$tailscale_cli" set --exit-node=`. If the EC2 instance is missing from the list, check that it is online and approved as an exit node in the [Tailscale admin console](https://console.tailscale.com/admin/machines).
 
+## Galaxy Tab wireless extended display
+
+Bootstrap installs BetterDisplay and Parsec. It reuses or creates one **Galaxy Tab S8 Ultra** virtual display at 1920 × 1200 HiDPI and 60 Hz. On first connection it places the tablet below the main display where the layout permits. It records and verifies the prior displays' arrangement and modes. It also signs and installs the TabPointer helper for the current user.
+
+1. Open BetterDisplay once, finish its first-run setup, and enable its own launch-at-login option. If needed, rerun `bash ~/.dotfiles/setup-galaxy-tab.sh` after granting the permissions the apps request.
+2. Sign in to Parsec on the Mac and tablet. Grant the macOS permissions requested for hosting, confirm the screens available to the tablet, then enable **Hosting**. For login startup, keep an existing Parsec login item or add Parsec under **System Settings → General → Login Items & Extensions** if it is absent.
+3. Connect from the tablet and use **Switch Display** to select **Galaxy Tab S8 Ultra**. Keep the host resolution and enable hardware decoding and H.265 in the client where offered. The virtual display runs at 60 Hz. Parsec documents its FPS and host resolution overrides for Windows hosts.
+
+With Parsec closed, the setup script sets the bandwidth limit to 30 Mbps and saves `server_admin_mute=0` so an owner connection keeps Mac speaker audio on. Reopen Parsec to apply the settings. Adjust the tablet's media volume separately if both devices play audio. On shared or custom Parsec installations, set the two options in Advanced Settings. [Parsec advanced settings](https://support.parsec.app/hc/en-us/articles/32381443626516-All-Advanced-Configuration-Options) · [Host audio](https://support.parsec.app/hc/en-us/articles/32361411663124-Host-Is-Being-Muted-On-Connection)
+
 ## Restore Raycast after reinstalling macOS
 
 Install Raycast and GitHub CLI if they aren't already installed.

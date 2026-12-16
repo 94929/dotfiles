@@ -81,5 +81,6 @@ if [[ "$(readlink "$HOME/.zshrc" 2>/dev/null || true)" != "$repo_dir/.zshrc" ]];
 fi
 
 if [[ ${DOTFILES_DEFER_MACOS:-0} != 1 ]]; then
+    bash "$repo_dir/setup-galaxy-tab.sh"
     bash "$repo_dir/.osxrc"
 fi
