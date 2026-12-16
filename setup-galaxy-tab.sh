@@ -4,28 +4,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 apps_dir="${DOTFILES_APPS_DIR:-/Applications}"
 betterdisplay="$apps_dir/BetterDisplay.app/Contents/MacOS/BetterDisplay"
-parsec="$apps_dir/Parsec.app"
 name='Galaxy Tab S8 Ultra'
 screen=(-objectType=VirtualScreen "-name=$name")
 display=(-objectType=display "-name=$name")
-launch_dir="$HOME/Library/LaunchAgents"
-label=local.galaxytab.TabPointer
-domain="gui/$(id -u)"
-service="$domain/$label"
-plist="$launch_dir/$label.plist"
-
-if [[ ! -x "$betterdisplay" || ! -d "$parsec" ]]; then
-    printf '%s\n' 'Install BetterDisplay and Parsec with brew bundle first.' >&2
+if [[ ! -x "$betterdisplay" ]]; then
+    printf '%s\n' 'Install BetterDisplay with brew bundle first.' >&2
     exit 1
-fi
-
-parsec_dir="$HOME/.parsec"
-if pgrep -x parsecd >/dev/null; then
-    printf '%s\n' 'Quit Parsec and rerun this script to apply bandwidth and host audio settings.'
-elif [[ -d /Users/Shared/.parsec || -L "$parsec_dir" ]]; then
-    printf '%s\n' 'Set the bandwidth and host audio options manually for this Parsec installation.'
-elif ! python3 galaxy-tab/parsec-settings.py "$parsec_dir"; then
-    printf '%s\n' 'Set the bandwidth and host audio options in Parsec Advanced Settings.'
 fi
 
 tmp=$(mktemp -d)
@@ -75,6 +59,12 @@ if [[ -z "$record" ]]; then
     cat "$tmp/list-error" >&2
     printf '%s\n' 'Could not identify displays through BetterDisplay. Check its first-run setup and CLI integration.' >&2
     exit 1
+fi
+
+if [[ ${1:-} == --panehop-only ]]; then
+    uuid=$(jq -er '.UUID | select(type == "string")' <<< "$record")
+    bash galaxy-tab/setup-panehop.sh "$uuid"
+    exit
 fi
 
 connected=off
@@ -127,41 +117,8 @@ fi
 tab_mode_ok
 recover_layout=0
 
-app="$HOME/Applications/TabPointer.app"
-# Reuse the previous helper and login job if present. Retry loading our own
-# plist if the previous run installed it before the GUI domain was ready.
-if launchctl print "$service" >/dev/null 2>&1 || pgrep -x TabPointer >/dev/null; then
-    printf '%s\n' 'Existing TabPointer installation detected.'
-    exit 0
-fi
-if [[ -e "$plist" || -L "$plist" ]]; then
-    if [[ "$(plutil -extract ProgramArguments.3 raw "$plist" 2>/dev/null)" == "$app" ]]; then
-        codesign --verify "$app"
-        launchctl bootstrap "$domain" "$plist"
-    else
-        printf '%s\n' 'Keeping the existing TabPointer login item.'
-    fi
-    exit 0
-fi
 
-if [[ ! -e "$app" && ! -L "$app" ]]; then
-    built="$tmp/TabPointer.app"
-    mkdir -p "$built/Contents/MacOS" "$HOME/Applications"
-    cp galaxy-tab/TabPointer.Info.plist "$built/Contents/Info.plist"
-    swiftc -O galaxy-tab/TabPointer.swift -o "$built/Contents/MacOS/TabPointer"
-    codesign --sign - "$built"
-    mv "$built" "$app"
+uuid=$(jq -er '.UUID | select(type == "string")' <<< "$record")
+if ! bash galaxy-tab/setup-panehop.sh "$uuid"; then
+    printf '%s\n' 'PaneHop setup is pending. See the README and rerun with --panehop-only.' >&2
 fi
-codesign --verify "$app"
-
-mkdir -p "$launch_dir"
-plist_tmp=$(mktemp "$launch_dir/$label.XXXXXX")
-plutil -create xml1 "$plist_tmp"
-plutil -insert Label -string "$label" "$plist_tmp"
-plutil -insert ProgramArguments -json '["/usr/bin/open","-g","-a"]' "$plist_tmp"
-plutil -insert ProgramArguments.3 -string "$app" "$plist_tmp"
-plutil -insert RunAtLoad -bool YES "$plist_tmp"
-plutil -lint "$plist_tmp"
-/bin/chmod 644 "$plist_tmp"
-mv "$plist_tmp" "$plist"
-launchctl bootstrap "$domain" "$plist"
