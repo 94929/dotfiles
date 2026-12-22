@@ -75,9 +75,11 @@ Clear the exit node with `"$tailscale_cli" set --exit-node=`. If the EC2 instanc
 
 ## Galaxy Tab wireless extended display
 
-Bootstrap installs BetterDisplay and creates or reuses **Galaxy Tab S8 Ultra** at 1920 × 1200 HiDPI and 60 Hz. It preserves the existing displays' modes and arrangement and places a newly connected tablet below the main display where possible.
+Bootstrap installs BetterDisplay and Parsec. It creates or reuses **Galaxy Tab S8 Ultra** using a 16:10 virtual screen with generated resolution modes, then selects 1920 × 1200 HiDPI at 60 Hz. It preserves the existing displays' modes and arrangement and places a newly connected tablet below the main display where possible.
 
-Finish BetterDisplay’s first-run setup and enable its launch-at-login option. If needed, rerun `bash ~/.dotfiles/setup-galaxy-tab.sh` to set up the virtual display.
+Finish BetterDisplay’s first-run setup and enable its launch-at-login option. If needed, rerun `bash ~/.dotfiles/setup-galaxy-tab.sh` to set up the virtual display. If the CLI cannot create the screen in free mode, create it in BetterDisplay using **Pre-configured settings → 16:10 - W*XGA**, name it **Galaxy Tab S8 Ultra**, connect it, and rerun the script. See [BetterDisplay’s free virtual-screen presets](https://betterdisplay.pro/guide/interface-reference/settings/displays/overview/create-virtual-screen/).
+
+Sign in to Parsec on the Mac and tablet, enable hosting on the Mac, and grant the requested macOS permissions. Connect from the tablet and use **Switch Display** to select the virtual screen. Keep the host resolution and use 60 FPS.
 
 ## Restore Raycast after reinstalling macOS
 

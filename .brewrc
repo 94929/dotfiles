@@ -55,6 +55,7 @@ cask "discord"                       # Chat and voice client
 cask "obsidian"                      # Markdown notes
 cask "tailscale-app"                 # Tailscale VPN client
 cask "betterdisplay"                 # Virtual display for the Galaxy Tab
+cask "parsec"                        # Stream the extended display to the Galaxy Tab
 cask "jetbrains-toolbox"             # JetBrains IDE installer
 cask "android-studio"                # Android IDE and SDK Manager
 cask "android-platform-tools"        # adb and fastboot

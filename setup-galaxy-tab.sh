@@ -76,8 +76,7 @@ recover_layout=1
 if [[ "$record" == '{}' ]]; then
     activated=1
     "$betterdisplay" create -type=VirtualScreen "-virtualScreenName=$name" \
-        -aspectWidth=16 -aspectHeight=10 -sizeInch=14.6 -virtualScreenHiDPI=on \
-        -useResolutionList=on -resolutionList=1480x924,1920x1200,2960x1848,3840x2400 -connected=on >/dev/null
+        -aspectWidth=16 -aspectHeight=10 -connected=on >/dev/null
 elif [[ "$connected" == off ]]; then
     activated=1
     "$betterdisplay" set "${screen[@]}" -connected=on >/dev/null
