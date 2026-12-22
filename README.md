@@ -77,12 +77,7 @@ Clear the exit node with `"$tailscale_cli" set --exit-node=`. If the EC2 instanc
 
 Bootstrap installs BetterDisplay and creates or reuses **Galaxy Tab S8 Ultra** at 1920 × 1200 HiDPI and 60 Hz. It preserves the existing displays' modes and arrangement and places a newly connected tablet below the main display where possible.
 
-### Set up PaneHop on a new Mac
-
-1. Finish BetterDisplay's first-run setup and enable its own launch-at-login option. Verify access to the private [PaneHop repository](https://github.com/94929/PaneHop) with your GitHub SSH key. If this is the first SSH connection, use `ssh -T git@github.com` interactively and verify GitHub's host key before accepting it.
-2. In **Keychain Access → Certificate Assistant → Create a Certificate**, create one self-signed **Code Signing** certificate named **PaneHop Local Signing** in the login keychain. Use the existing PaneHop identity if one is already configured. The installer records the unique matching fingerprint in `~/Library/Application Support/PaneHop/Signing/identity.sha1` for reuse. Approve Keychain's request for codesign to use the key if prompted. See [PaneHop's signing guide](https://github.com/94929/PaneHop/blob/main/docs/Development.md#고정-서명-설정).
-3. Run `bash ~/.dotfiles/setup-galaxy-tab.sh --panehop-only` to retry the PaneHop stage after GitHub or Keychain setup. This stage uses the existing virtual display. If the display has yet to be created, run the script without the flag first. It builds the pinned revision from PaneHop's `main` with upstream's signed build, installs `~/Applications/PaneHop.app`, and adds it to **System Settings → General → Login Items → Open at Login**. Allow System Events automation if prompted. Reruns reuse the existing entry or the previous installer’s LaunchAgent. A separately installed PaneHop with the expected signature keeps its build and preferences and also gets the login check. On first setup it uses the tablet's display UUID and 30 fps.
-4. In PaneHop, click **손쉬운 사용 설정 열기** and allow the installed app so it can move windows. On the Mac and tablet, use the same trusted local network. Choose **Mac 창 선택**, then open the displayed address in Chrome on the tablet and enter the six-digit code, or scan the QR code. Compare the eight-digit confirmation code on both devices before approving on the Mac.
+Finish BetterDisplay’s first-run setup and enable its launch-at-login option. If needed, rerun `bash ~/.dotfiles/setup-galaxy-tab.sh` to set up the virtual display.
 
 ## Restore Raycast after reinstalling macOS
 

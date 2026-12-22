@@ -61,12 +61,6 @@ if [[ -z "$record" ]]; then
     exit 1
 fi
 
-if [[ ${1:-} == --panehop-only ]]; then
-    uuid=$(jq -er '.UUID | select(type == "string")' <<< "$record")
-    bash galaxy-tab/setup-panehop.sh "$uuid"
-    exit
-fi
-
 connected=off
 if [[ "$record" != '{}' ]]; then
     connected=$("$betterdisplay" get "${screen[@]}" -connected)
@@ -116,9 +110,3 @@ fi
 "$tmp/display-layout" verify "$snapshot" "$target_id"
 tab_mode_ok
 recover_layout=0
-
-
-uuid=$(jq -er '.UUID | select(type == "string")' <<< "$record")
-if ! bash galaxy-tab/setup-panehop.sh "$uuid"; then
-    printf '%s\n' 'PaneHop setup is pending. See the README and rerun with --panehop-only.' >&2
-fi
