@@ -6,10 +6,8 @@
 	<string>local.dotfiles.right-command-f18</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/usr/bin/hidutil</string>
-		<string>property</string>
-		<string>--set</string>
-		<string>{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":30064771303,"HIDKeyboardModifierMappingDst":30064771181}]}</string>
+		<string>/usr/bin/python3</string>
+		<string>__KEYBOARD_MAPPING_SCRIPT__</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>

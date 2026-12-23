@@ -42,7 +42,7 @@ Run `bash setup-ghostty.sh` to apply just this part after Ghostty is installed. 
 
 ## Korean input shortcut
 
-Setup enables ABC and 2-Set Korean, maps Right Command to F18 with `hidutil`, and sets F18 to switch to the previous input source. A LaunchAgent applies the mapping at login and reapplies it every five seconds to recover from keyboard reconnects. This starts in the signed-in macOS session.
+Setup enables ABC and 2-Set Korean, maps Right Command to F18 on the MX Keys Mini (Bluetooth or Logi Bolt USB receiver) with `hidutil`, and sets F18 to switch to the previous input source. It preserves other mappings, including the Hyper key. A LaunchAgent applies the mapping at login and reapplies it every five seconds to recover from keyboard reconnects. This starts in the signed-in macOS session.
 
 Run `bash setup-korean-input.sh` to apply just this part from your logged-in macOS session.
 

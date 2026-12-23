@@ -56,13 +56,22 @@ SWIFT
 </dict>'
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
-mkdir -p "$launch_dir"
-if ! cmp -s "$launch_agent" "$launch_dir/$launch_agent"; then
+mapping_dir="$HOME/Library/Application Support/Keyboard Mappings"
+mapping_script="$mapping_dir/mx-keys-mapping.py"
+mkdir -p "$launch_dir" "$mapping_dir"
+install -m 644 mx-keys-mapping.py "$mapping_script"
+staged_agent=$(mktemp)
+trap 'rm -f "$staged_agent"' EXIT
+cp "$launch_agent" "$staged_agent"
+/usr/bin/plutil -replace ProgramArguments.1 -string "$mapping_script" "$staged_agent"
+if ! cmp -s "$staged_agent" "$launch_dir/$launch_agent"; then
     if launchctl print "$launch_service" >/dev/null 2>&1; then
         launchctl bootout "$launch_service"
     fi
-    install -m 644 "$launch_agent" "$launch_dir/$launch_agent"
+    install -m 644 "$staged_agent" "$launch_dir/$launch_agent"
 fi
 if ! launchctl print "$launch_service" >/dev/null 2>&1; then
     launchctl bootstrap "$launch_domain" "$launch_dir/$launch_agent"
 fi
+
+/usr/bin/python3 "$mapping_script"
