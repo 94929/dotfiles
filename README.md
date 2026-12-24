@@ -34,11 +34,9 @@ Run bootstrap from your logged-in macOS session. It applies fast key repeat, the
 - **Itsycal** — Add Google under **System Settings → Internet Accounts** and enable Calendars. Allow Itsycal to access calendars, then select the Google calendar under **Itsycal → Settings → Events**. Enable **Launch at login** under General if you want the date on each login.
 - **CleanShot X 4** — Install and activate it with your existing license. Bootstrap creates `~/Screenshot` and sets it as the export location. If CleanShot is already running, reopen it and check **General → Export location**.
 
-## Ghostty
+## Rex
 
-Setup installs Ghostty and starts it in the background at login. Press **Option + backtick** to toggle the Quick Terminal at the bottom of the primary display. It uses 85% of the display height and 92% of its width. After a fresh macOS installation, enable Ghostty in **System Settings → Privacy & Security → Accessibility** so the shortcut works from other apps. If needed, quit and reopen Ghostty after granting access.
-
-Run `bash setup-ghostty.sh` to apply just this part after Ghostty is installed. If you already have a custom `config.ghostty`, copy the keybinding from the repository's `ghostty.config` into your config.
+Bootstrap installs Rex. In Rex settings, enable **Open Rex at login** and turn off **Show a window when Rex opens**. Under **Interface → Quick Terminal**, record **Option + backtick** and turn off **Close when focus is lost**. Under **Customize Quick Terminal**, select **Primary display** and **Bottom**, with a width of **92%** and height of **85%**.
 
 ## Korean input shortcut
 

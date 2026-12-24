@@ -29,7 +29,6 @@ code --install-extension ms-python.python \
     --install-extension dbaeumer.vscode-eslint \
     --install-extension esbenp.prettier-vscode
 
-bash "$repo_dir/setup-ghostty.sh"
 bash "$repo_dir/setup-korean-input.sh"
 
 checkout_dependency() {
