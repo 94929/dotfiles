@@ -31,6 +31,7 @@ In VS Code, select the project's `.venv` or `.fvm/flutter_sdk` when needed.
 Run bootstrap from your logged-in macOS session. It applies fast key repeat, the 24-hour menu-bar clock with seconds, the Itsycal `yyMMdd` date, a left Dock, hidden desktop widgets, and the display sleep timeout. Enter your administrator password when prompted for the display setting. Log out and back in if held keys still show the accent menu.
 
 - **Raycast** — Import the settings backup below or set **General → Raycast Hotkey** to **Command + Space**. Bootstrap frees that shortcut from Spotlight.
+- **Thaw 3 (macOS 27+)** — Bootstrap seeds Simple Mode and the menu bar layout before first launch. Grant Accessibility when prompted and enable **Launch at Login** on the last setup screen. New items go to Hidden. ⌘-drag across the divider to move icons. If a date or localized icon lands in Hidden, drag it back once. Rerunning `bash setup-thaw.sh` preserves an existing layout.
 - **Itsycal** — Add Google under **System Settings → Internet Accounts** and enable Calendars. Allow Itsycal to access calendars, then select the Google calendar under **Itsycal → Settings → Events**. Enable **Launch at login** under General if you want the date on each login.
 - **CleanShot X 4** — Install and activate it with your existing license. Bootstrap creates `~/Screenshot` and sets it as the export location. If CleanShot is already running, reopen it and check **General → Export location**.
 

@@ -85,4 +85,5 @@ if [[ ${DOTFILES_DEFER_MACOS:-0} != 1 ]]; then
     fi
     bash "$repo_dir/setup-galaxy-tab.sh"
     bash "$repo_dir/.osxrc"
+    bash "$repo_dir/setup-thaw.sh"
 fi
